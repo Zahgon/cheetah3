@@ -141,6 +141,18 @@ func (b *builder) newClass(name string, bases []Value, ms *methods) Value {
 		b.err = err
 		return None()
 	}
+	// The methods are named after the class, as a class statement's are.
+	for i, v := range ms.values {
+		switch x := v.(type) {
+		case *classmethodV:
+			v = x.fn
+		case *staticmethodV:
+			v = x.fn
+		}
+		if g, ok := v.(*goFuncV); ok && g.qual == ms.names[i] {
+			g.qual = name + "." + g.qual
+		}
+	}
 	names := append([]string{"__module__", "__qualname__"}, ms.names...)
 	values := append([]Value{modName, String(name)}, ms.values...)
 	cls, err := NewClass(name, bases, StrDict(names, values))
@@ -224,6 +236,19 @@ func stateOf[T any](self Value, className, method string) (T, error) {
 			method, className, TypeName(self))
 	}
 	return s, nil
+}
+
+// definingClass is the class of the module named module and called name
+// in the method resolution order of self's type: the class whose method is
+// running, which super() in that method starts after (the type of self may
+// be a subclass of it).
+func definingClass(self Value, module, name string) Value {
+	for _, k := range classOf(self).mroList() {
+		if k.name == name && k.moduleName() == module {
+			return k
+		}
+	}
+	return TypeOf(self)
 }
 
 // kwarg returns the keyword argument name, or nil.

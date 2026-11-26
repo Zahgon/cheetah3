@@ -157,9 +157,9 @@ func publicError(err error) error {
 	}
 	e := &Error{Class: pe.Class, Message: pe.Text}
 	exc := pe.Value()
-	// An exception whose attributes cannot be read has no SyntaxError to
-	// report: the error being converted is still returned, with its class and
-	// text, and SyntaxMsg stays empty.
+	// Reading the attributes of the exception may raise in turn: that error
+	// becomes an empty SyntaxMsg, and the error being converted is returned
+	// with its class and text, as an API call cannot report two errors.
 	if gerr := guard(func() {
 		var syntax py.Value
 		if isInstance(exc, py.Builtin("SyntaxError")) {

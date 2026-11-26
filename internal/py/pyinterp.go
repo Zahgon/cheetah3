@@ -53,6 +53,13 @@ var interp struct {
 	depth, recursionLimit int
 	// generators is the number of generator objects made so far.
 	generators uint64
+	// paused are the paused generators; finalizing is set while those
+	// Python code dropped are being finalized (pygenfinal.go).
+	paused     []pausedGen
+	finalizing bool
+	// fruitless, checkGap and checkSkip pace the collections
+	// finalizeDropped makes.
+	fruitless, checkGap, checkSkip int
 }
 
 // defaultRecursionLimit is sys.getrecursionlimit() at start-up.
@@ -63,6 +70,12 @@ const defaultRecursionLimit = 1000
 // modules registered with RegisterModule are imported anew when Python code
 // first imports them.
 func Init(cfg Config) {
+	// The paused generators of the interpreter that ends are cleared, as
+	// its frames are.
+	interp.finalizing = true
+	clearPaused()
+	interp.finalizing = false
+	interp.fruitless, interp.checkGap, interp.checkSkip = 0, 0, 0
 	interp.modules = newDict()
 	interp.cur = nil
 	interp.handled = nil
@@ -266,7 +279,13 @@ func currentHandled() *excV {
 // on; a generator body's marks move with it between its yields.
 func pushHandled(x *excV) func() {
 	interp.handled = append(interp.handled, x)
-	return func() { interp.handled = interp.handled[:len(interp.handled)-1] }
+	return func() {
+		// The slot is cleared so that the stack does not keep the
+		// exception alive.
+		last := len(interp.handled) - 1
+		interp.handled[last] = nil
+		interp.handled = interp.handled[:last]
+	}
 }
 
 // streamWrite writes text through file.write, as print does.

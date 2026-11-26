@@ -279,7 +279,7 @@ func reErrorMethods() *methods {
 				text += " (line " + strconv.Itoa(l) + ", column " + strconv.Itoa(c) + ")"
 			}
 		}
-		if _, err := CallSuper(TypeOf(self), self, "__init__", []Value{String(text)}, nil); err != nil {
+		if _, err := CallSuper(definingClass(self, "re", "error"), self, "__init__", []Value{String(text)}, nil); err != nil {
 			return nil, err
 		}
 		for _, a := range []struct {

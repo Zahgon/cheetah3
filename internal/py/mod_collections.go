@@ -367,7 +367,7 @@ func dequeMethods(iterCls Value) *methods {
 				}
 			}
 			if eq {
-				d.items = append(d.items[:i], d.items[i+1:]...)
+				d.items = slices.Delete(d.items, i, i+1)
 				d.state++
 				return nil, nil
 			}
@@ -410,7 +410,7 @@ func dequeMethods(iterCls Value) *methods {
 		if err != nil {
 			return nil, err
 		}
-		d.items = append(d.items[:i], d.items[i+1:]...)
+		d.items = slices.Delete(d.items, i, i+1)
 		d.state++
 		return nil, nil
 	})
@@ -553,7 +553,7 @@ func defaultdictMethods() *methods {
 		if err := SetNative(args[0], &defaultFactory{factory: factory}); err != nil {
 			return nil, err
 		}
-		return CallSuper(TypeOf(args[0]), args[0], "__init__", rest, kwargs)
+		return CallSuper(definingClass(args[0], "collections", "defaultdict"), args[0], "__init__", rest, kwargs)
 	})
 	ms.method("__missing__", func(args []Value, kwargs []Keyword) (Value, error) {
 		if err := ArgsOne("__missing__", args[1:], kwargs); err != nil {
@@ -780,7 +780,7 @@ func counterMethods() *methods {
 		if len(args) > 2 {
 			return nil, raise("TypeError", "Counter.__init__() takes from 1 to 2 positional arguments but %d were given", len(args))
 		}
-		if _, err := CallSuper(TypeOf(args[0]), args[0], "__init__", nil, nil); err != nil {
+		if _, err := CallSuper(definingClass(args[0], "collections", "Counter"), args[0], "__init__", nil, nil); err != nil {
 			return nil, err
 		}
 		return CallMethodKw(args[0], "update", args[1:], kwargs)
@@ -840,7 +840,7 @@ func counterMethods() *methods {
 		if in, err := Contains(args[0], args[1]); err != nil || !in {
 			return nil, err
 		}
-		return CallSuper(TypeOf(args[0]), args[0], "__delitem__", args[1:2], nil)
+		return CallSuper(definingClass(args[0], "collections", "Counter"), args[0], "__delitem__", args[1:2], nil)
 	})
 	ms.method("__repr__", func(args []Value, _ []Keyword) (Value, error) {
 		name := ClassName(TypeOf(args[0]))
@@ -884,6 +884,7 @@ func counterMethods() *methods {
 			return counterInplace(op, args[0], args[1])
 		})
 	}
+	ms.method("_keep_positive", func(args []Value, _ []Keyword) (Value, error) { return counterKeepPositive(args[0]) })
 	ms.method("__pos__", func(args []Value, _ []Keyword) (Value, error) { return counterUnary(args[0], false) })
 	ms.method("__neg__", func(args []Value, _ []Keyword) (Value, error) { return counterUnary(args[0], true) })
 	return ms
@@ -965,61 +966,89 @@ func sortByCount(self Value) ([]Value, error) {
 	return out, nil
 }
 
-// counterUpdate is Counter.update (or subtract when sub is set).
+// counterUpdate is Counter.update(iterable=None, /, **kwds) or, with sub,
+// Counter.subtract: the counts of a mapping's items or of the elements of
+// an iterable added to (subtracted from) the counter's, then those of the
+// keyword arguments, by a second call of the method.
 func counterUpdate(args []Value, kwargs []Keyword, sub bool) error {
 	self := args[0]
-	if len(args) > 2 {
-		return raise("TypeError", "expected at most 1 argument, got %d", len(args)-1)
+	name := "update"
+	if sub {
+		name = "subtract"
 	}
-	add := func(k, n Value) error {
-		cur, err := CallMethod(self, "get", k, Int(0))
-		if err != nil {
-			return err
-		}
-		op := "Add"
-		if sub {
-			op = "Sub"
-		}
-		r, err := BinaryOp(op, cur, n)
-		if err != nil {
-			return err
-		}
-		return SetItem(self, k, r)
+	if len(args) > 2 {
+		return raise("TypeError", "Counter.%s() takes from 1 to 2 positional arguments but %d were given", name,
+			len(args))
 	}
 	if len(args) == 2 && !IsNone(args[1]) {
 		src := args[1]
-		mapping, err := hasMappingMethods(src)
+		abc, err := ImportModule("collections.abc", "")
 		if err != nil {
 			return err
 		}
-		if mapping {
-			if !sub && len(dictKeys(self)) == 0 && IsDict(baseOrSelf(src)) {
-				if _, err := CallSuper(TypeOf(self), self, "update", []Value{src}, nil); err != nil {
-					return err
-				}
-			} else {
-				items, err := CallMethod(src, "items")
+		mappingCls, err := GetAttr(abc, "Mapping")
+		if err != nil {
+			return err
+		}
+		mapping, err := IsInstance(src, mappingCls)
+		if err != nil {
+			return err
+		}
+		nonEmpty, err := Truth(self)
+		if err != nil {
+			return err
+		}
+		get := func(elem Value) (Value, error) { return CallMethod(self, "get", elem, Int(0)) }
+		switch {
+		case mapping && !sub && !nonEmpty:
+			// The fast path when the counter is empty: dict.update.
+			if _, err := CallSuper(definingClass(self, "collections", "Counter"), self, "update", []Value{src},
+				nil); err != nil {
+				return err
+			}
+		case mapping:
+			err = counterItems(src, func(elem, count Value) error {
+				cur, err := get(elem)
 				if err != nil {
 					return err
 				}
-				if err := ForEach(items, func(p Value) error {
-					kv, err := ToList(p)
-					if err != nil {
-						return err
-					}
-					return add(kv[0], kv[1])
-				}); err != nil {
+				var v Value
+				if sub {
+					v, err = BinaryOp("Sub", cur, count)
+				} else {
+					v, err = BinaryOp("Add", count, cur)
+				}
+				if err != nil {
 					return err
 				}
+				return SetItem(self, elem, v)
+			})
+		default:
+			// _count_elements, or the loop of subtract: get(elem, 0) + 1
+			// (or - 1) for each element.
+			op := "Add"
+			if sub {
+				op = "Sub"
 			}
-		} else if err := ForEach(src, func(k Value) error { return add(k, Int(1)) }); err != nil {
+			err = ForEach(src, func(elem Value) error {
+				cur, err := get(elem)
+				if err != nil {
+					return err
+				}
+				v, err := BinaryOp(op, cur, Int(1))
+				if err != nil {
+					return err
+				}
+				return SetItem(self, elem, v)
+			})
+		}
+		if err != nil {
 			return err
 		}
 	}
-	for _, k := range kwargs {
-		if err := add(String(k.Name), k.Value); err != nil {
-			return err
-		}
+	if len(kwargs) > 0 {
+		_, err := CallMethod(self, name, kwDict(kwargs))
+		return err
 	}
 	return nil
 }
@@ -1093,144 +1122,214 @@ func counterCompare(op string, a, b Value) (Value, error) {
 	return Bool(!eq), err
 }
 
-// counterBinary is Counter +, -, | and &: the result keeps positive
-// counts only.
-func counterBinary(op string, a, b Value) (Value, error) {
-	if !isCounter(b) {
-		return NotImplemented(), nil
-	}
-	result, err := call(TypeOf(a))
-	if err != nil {
-		result, err = newCounter(a)
-		if err != nil {
-			return nil, err
-		}
-	}
-	keepPositive := func(k, v Value) error {
-		pos, err := Compare(">", v, Int(0))
-		if err != nil || !pos {
-			return err
-		}
-		return SetItem(result, k, v)
-	}
-	keysA, valsA := dictPairs(a)
-	for i, k := range keysA {
-		other, err := GetItem(b, k)
-		if err != nil {
-			return nil, err
-		}
-		var v Value
-		switch op {
-		case "+":
-			v, err = BinaryOp("Add", valsA[i], other)
-		case "-":
-			v, err = BinaryOp("Sub", valsA[i], other)
-		case "|":
-			v = valsA[i]
-			if less, e := Compare("<", valsA[i], other); e != nil {
-				err = e
-			} else if less {
-				v = other
-			}
-		default:
-			v = valsA[i]
-			if less, e := Compare("<", other, valsA[i]); e != nil {
-				err = e
-			} else if less {
-				v = other
-			}
-		}
-		if err != nil {
-			return nil, err
-		}
-		if err := keepPositive(k, v); err != nil {
-			return nil, err
-		}
-	}
-	if op == "&" {
-		return result, nil
-	}
-	keysB, valsB := dictPairs(b)
-	for i, k := range keysB {
-		in, err := Contains(a, k)
-		if err != nil {
-			return nil, err
-		}
-		if in {
-			continue
-		}
-		v := valsB[i]
-		if op == "-" {
-			if v, err = BinaryOp("Sub", Int(0), v); err != nil {
-				return nil, err
-			}
-		}
-		if err := keepPositive(k, v); err != nil {
-			return nil, err
-		}
-	}
-	return result, nil
-}
-
-// newCounter makes an empty collections.Counter for a result.
-func newCounter(like Value) (Value, error) {
+// counterClass is the name Counter in the collections module, which
+// Counter's operators build their results with.
+func counterClass() (Value, error) {
 	mod, err := ImportModule("collections", "")
 	if err != nil {
 		return nil, err
 	}
-	cls, err := GetAttr(mod, "Counter")
-	if err != nil {
-		return nil, err
-	}
-	return call(cls)
+	return GetAttr(mod, "Counter")
 }
 
-// counterInplace is Counter +=, -=, |= and &=: the counter itself updated,
-// then its non-positive counts dropped.
-func counterInplace(op string, a, b Value) (Value, error) {
-	r, err := counterBinary(op, a, b)
-	if err != nil || IsNotImplemented(r) {
-		return r, err
-	}
-	base := baseOrSelf(a)
-	if _, err := CallMethod(base, "clear"); err != nil {
-		return nil, err
-	}
-	keys, vals := dictPairs(r)
-	for i, k := range keys {
-		if err := SetItem(base, k, vals[i]); err != nil {
-			return nil, err
-		}
-	}
-	return a, nil
-}
-
-// counterUnary is +counter (positive counts) or -counter (negated negative
-// counts).
-func counterUnary(a Value, neg bool) (Value, error) {
-	result, err := newCounter(a)
+// counterItems calls f with each (elem, count) pair of m.items().
+func counterItems(m Value, f func(elem, count Value) error) error {
+	items, err := CallMethod(m, "items")
 	if err != nil {
-		return nil, err
+		return err
 	}
-	keys, vals := dictPairs(a)
-	for i, k := range keys {
-		v := vals[i]
-		if neg {
-			if v, err = BinaryOp("Sub", Int(0), v); err != nil {
-				return nil, err
-			}
-		}
-		pos, err := Compare(">", v, Int(0))
+	return ForEach(items, func(item Value) error {
+		pair, err := Unpack(item, 2)
 		if err != nil {
-			return nil, err
+			return err
 		}
-		if pos {
-			if err := SetItem(result, k, v); err != nil {
-				return nil, err
+		return f(pair[0], pair[1])
+	})
+}
+
+// counterSetIf is `if cond: result[elem] = value`, cond being the truth of
+// a comparison.
+func counterSetIf(result, elem, value Value, cond func() (bool, error)) error {
+	ok, err := cond()
+	if err != nil || !ok {
+		return err
+	}
+	return SetItem(result, elem, value)
+}
+
+// counterBinary is Counter.__add__, __sub__, __or__ and __and__ as
+// Lib/collections/__init__.py writes them: NotImplemented unless other is
+// a Counter, else a new Counter() with the positive counts of the result.
+func counterBinary(op string, self, other Value) (Value, error) {
+	cls, err := counterClass()
+	if err != nil {
+		return nil, err
+	}
+	isCtr, err := IsInstance(other, cls)
+	if err != nil {
+		return nil, err
+	}
+	if !isCtr {
+		return NotImplemented(), nil
+	}
+	result, err := call(cls)
+	if err != nil {
+		return nil, err
+	}
+	positive := func(v Value) func() (bool, error) { return func() (bool, error) { return Compare(">", v, Int(0)) } }
+	err = counterItems(self, func(elem, count Value) error {
+		otherCount, err := GetItem(other, elem)
+		if err != nil {
+			return err
+		}
+		var newcount Value
+		switch op {
+		case "+":
+			newcount, err = BinaryOp("Add", count, otherCount)
+		case "-":
+			newcount, err = BinaryOp("Sub", count, otherCount)
+		case "|":
+			// other_count if count < other_count else count
+			var less bool
+			if less, err = Compare("<", count, otherCount); less {
+				newcount = otherCount
+			} else {
+				newcount = count
+			}
+		default:
+			// count if count < other_count else other_count
+			var less bool
+			if less, err = Compare("<", count, otherCount); less {
+				newcount = count
+			} else {
+				newcount = otherCount
 			}
 		}
+		if err != nil {
+			return err
+		}
+		return counterSetIf(result, elem, newcount, positive(newcount))
+	})
+	if err != nil || op == "&" {
+		return result, err
+	}
+	err = counterItems(other, func(elem, count Value) error {
+		in, err := Contains(self, elem)
+		if err != nil || in {
+			return err
+		}
+		if op != "-" {
+			return counterSetIf(result, elem, count, positive(count))
+		}
+		negative, err := Compare("<", count, Int(0))
+		if err != nil || !negative {
+			return err
+		}
+		v, err := BinaryOp("Sub", Int(0), count)
+		if err != nil {
+			return err
+		}
+		return SetItem(result, elem, v)
+	})
+	if err != nil {
+		return nil, err
 	}
 	return result, nil
+}
+
+// counterUnary is Counter.__pos__ (the positive counts) or __neg__ (the
+// negative counts negated), in a new Counter().
+func counterUnary(self Value, neg bool) (Value, error) {
+	cls, err := counterClass()
+	if err != nil {
+		return nil, err
+	}
+	result, err := call(cls)
+	if err != nil {
+		return nil, err
+	}
+	err = counterItems(self, func(elem, count Value) error {
+		if !neg {
+			return counterSetIf(result, elem, count, func() (bool, error) { return Compare(">", count, Int(0)) })
+		}
+		negative, err := Compare("<", count, Int(0))
+		if err != nil || !negative {
+			return err
+		}
+		v, err := BinaryOp("Sub", Int(0), count)
+		if err != nil {
+			return err
+		}
+		return SetItem(result, elem, v)
+	})
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// counterKeepPositive is Counter._keep_positive: the elements whose count
+// is not positive deleted.
+func counterKeepPositive(self Value) (Value, error) {
+	var nonpositive []Value
+	err := counterItems(self, func(elem, count Value) error {
+		pos, err := Compare(">", count, Int(0))
+		if err == nil && !pos {
+			nonpositive = append(nonpositive, elem)
+		}
+		return err
+	})
+	if err != nil {
+		return nil, err
+	}
+	for _, elem := range nonpositive {
+		if err := DelItem(self, elem); err != nil {
+			return nil, err
+		}
+	}
+	return self, nil
+}
+
+// counterInplace is Counter.__iadd__, __isub__, __ior__ and __iand__: the
+// counter updated from other's items (for &=, its own items against
+// other's counts), then _keep_positive().
+func counterInplace(op string, self, other Value) (Value, error) {
+	var err error
+	switch op {
+	case "+", "-":
+		name := map[string]string{"+": "Add", "-": "Sub"}[op]
+		err = counterItems(other, func(elem, count Value) error {
+			cur, err := GetItem(self, elem)
+			if err != nil {
+				return err
+			}
+			v, err := InplaceOp(name, cur, count)
+			if err != nil {
+				return err
+			}
+			return SetItem(self, elem, v)
+		})
+	case "|":
+		err = counterItems(other, func(elem, otherCount Value) error {
+			count, err := GetItem(self, elem)
+			if err != nil {
+				return err
+			}
+			return counterSetIf(self, elem, otherCount, func() (bool, error) { return Compare(">", otherCount, count) })
+		})
+	default:
+		err = counterItems(self, func(elem, count Value) error {
+			otherCount, err := GetItem(other, elem)
+			if err != nil {
+				return err
+			}
+			return counterSetIf(self, elem, otherCount, func() (bool, error) { return Compare("<", otherCount, count) })
+		})
+	}
+	if err != nil {
+		return nil, err
+	}
+	return CallMethod(self, "_keep_positive")
 }
 
 // ---------------------------------------------------------------- ChainMap

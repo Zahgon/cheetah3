@@ -34,7 +34,7 @@ func init() {
 		if cls, ok := b.cClass("SimpleNamespace", []Value{Builtin("object")}, simpleNamespaceMethods(ns)).(*classV); ok {
 			ns.cls = cls
 		}
-		bind("GeneratorType", classOf(&genV{kind: "generator"}), "MethodType", classes["method"],
+		bind("GeneratorType", classOf(&genV{genCore: &genCore{kind: "generator"}}), "MethodType", classes["method"],
 			"BuiltinFunctionType", classOf(Builtin("len")), "BuiltinMethodType", classOf(appendMethod),
 			"ModuleType", classOf(sys), "TracebackType", classOf(&tracebackV{}), "FrameType", classOf(&frameObjV{}))
 		b.pyfn("new_class", params([]string{"name", "bases", "kwds", "exec_body"}, newTuple(nil), none, none),

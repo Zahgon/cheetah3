@@ -86,7 +86,7 @@ func jsonDecodeErrorInit(args []Value, kwargs []Keyword) (Value, error) {
 		return nil, err
 	}
 	text := m + ": line " + strconv.Itoa(lineno) + " column " + strconv.Itoa(colno) + " (char " + strconv.Itoa(p) + ")"
-	if _, err := CallSuper(TypeOf(self), self, "__init__", []Value{String(text)}, nil); err != nil {
+	if _, err := CallSuper(definingClass(self, "json.decoder", "JSONDecodeError"), self, "__init__", []Value{String(text)}, nil); err != nil {
 		return nil, err
 	}
 	for _, a := range []struct {

@@ -299,9 +299,6 @@ func (f *frame) execTryStar(n *Node) (ctlFlow, error) {
 			}
 			return f.execBlock(n.Orelse)
 		}
-		if err == errGenStopped {
-			return ctlNone, err
-		}
 		orig := asExc(err)
 		group := orig
 		naked := !isExcGroup(orig)
@@ -357,9 +354,6 @@ func (f *frame) execTryStar(n *Node) (ctlFlow, error) {
 			_, herr := f.runHandler(h, match)
 			if herr == nil {
 				continue
-			}
-			if herr == errGenStopped {
-				return ctlNone, herr
 			}
 			hx := asExc(herr)
 			if hx == match && !naked {

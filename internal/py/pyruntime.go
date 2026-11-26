@@ -637,7 +637,7 @@ func pyDelitem(obj, key Value) error {
 		if !ok {
 			return newPyErr("IndexError", "list assignment index out of range")
 		}
-		x.items = append(x.items[:i:i], x.items[i+1:]...)
+		x.items = without(x.items, i)
 		return nil
 	case *dictV:
 		found, err := x.del(key)

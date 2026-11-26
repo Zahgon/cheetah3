@@ -11,9 +11,8 @@ package py
 
 import (
 	"iter"
-	"runtime"
 	"strings"
-	"sync"
+	"weak"
 )
 
 // scopeKind is the kind of block a scope is.
@@ -521,6 +520,8 @@ type frame struct {
 	compLocals map[string]bool
 	// obj is the frame object Python code sees for the frame, once made.
 	obj *frameObjV
+	// pausedMade counts the paused generators the code of this frame made.
+	pausedMade int
 }
 
 // nameError is the NameError for a name found nowhere; like every
@@ -648,7 +649,40 @@ func (f *frame) load(name string) (Value, error) {
 	return f.loadGlobal(name)
 }
 
+// storeName binds name to v. Rebinding a name that held a paused
+// generator is where CPython's reference counting finalizes the generator
+// if nothing else refers to it.
 func (f *frame) storeName(name string, v Value) error {
+	dropping := isPausedGen(f.peekName(name))
+	err := f.bindName(name, v)
+	if dropping {
+		finalizeDropped(false)
+	}
+	return err
+}
+
+// peekName is the value name has in the namespace a store to it writes,
+// nil when it has none or reading it could run Python code.
+func (f *frame) peekName(name string) Value {
+	var v Value
+	switch f.scope.resolve(name) {
+	case 'l':
+		v = f.vars[name]
+	case 'f', 'c':
+		if p := f.cellFrame(name); p != nil {
+			v = p.vars[name]
+		}
+	case 'n':
+		if d, ok := f.nameFrame().ns.(*dictV); ok {
+			v, _ = d.getStr(name)
+		}
+	default:
+		v, _ = f.vm.globals.getStr(name)
+	}
+	return v
+}
+
+func (f *frame) bindName(name string, v Value) error {
 	switch f.scope.resolve(name) {
 	case 'l':
 		f.vars[name] = v
@@ -665,7 +699,18 @@ func (f *frame) storeName(name string, v Value) error {
 	return nil
 }
 
+// delName deletes name, finalizing a paused generator it held as storeName
+// does.
 func (f *frame) delName(name string) error {
+	dropping := isPausedGen(f.peekName(name))
+	err := f.unbindName(name)
+	if dropping {
+		finalizeDropped(false)
+	}
+	return err
+}
+
+func (f *frame) unbindName(name string) error {
 	switch f.scope.resolve(name) {
 	case 'l':
 		if _, ok := f.vars[name]; !ok {
@@ -839,26 +884,20 @@ func (f *frame) execFor(n *Node) (ctlFlow, error) {
 	// A generator that the loop's iterable expression itself made in this
 	// frame, by calling a generator function or as a generator expression,
 	// is referenced by the loop alone: leaving the loop early drops it, and
-	// CPython's reference counting closes it there. A loop in a body being
-	// released ends it the same way, without running its Python code.
+	// CPython's reference counting finalizes it there.
 	var temp *genV
-	if g, ok := seq.(*genV); ok && !g.started && g.creator == cur && g.serial > made &&
+	if g, ok := seq.(*genV); ok && !g.started && cur != nil && g.creator == weak.Make(cur) && g.serial > made &&
 		(n.B.Kind == "Call" || n.B.Kind == "GeneratorExp") {
 		temp = g
 	}
 	early := func(c ctlFlow, err error) (ctlFlow, error) {
-		if temp == nil || temp.done {
-			return c, err
-		}
-		if err == errGenStopped {
-			temp.done = true
-			temp.body.release()
-			return c, err
-		}
-		// What closing it raises goes where the finalizer's exceptions
-		// go in CPython: reported on stderr, not raised.
-		if cerr := temp.close(); cerr != nil {
-			writeUnraisable(temp, cerr)
+		if temp != nil && !temp.done {
+			finalizeGenerator(temp)
+			// Its frame cleared, what it alone referred to goes too, such
+			// as the generator a generator expression iterates over.
+			if pausedSince(made, f.codeFrame()) {
+				finalizeDropped(false)
+			}
 		}
 		return c, err
 	}
@@ -889,11 +928,11 @@ func (f *frame) execFor(n *Node) (ctlFlow, error) {
 }
 
 func (f *frame) execTry(n *Node) (ctlFlow, error) {
+	// handledPaused is set when a handler handles an exception whose
+	// traceback keeps frames that made paused generators.
+	handledPaused := false
 	run := func() (ctlFlow, error) {
 		c, err := f.execBlock(n.Body)
-		if err == errGenStopped {
-			return ctlNone, err
-		}
 		if err != nil {
 			x := asExc(err)
 			for _, h := range n.L1 {
@@ -911,6 +950,7 @@ func (f *frame) execTry(n *Node) (ctlFlow, error) {
 				if !matched {
 					continue
 				}
+				handledPaused = tracebackOwnsPaused(x)
 				return f.runHandler(h, x)
 			}
 			return ctlNone, err
@@ -921,6 +961,12 @@ func (f *frame) execTry(n *Node) (ctlFlow, error) {
 		return f.execBlock(n.Orelse)
 	}
 	c, err := run()
+	// A handled exception is dropped when its handler ends, and with it the
+	// frames of its traceback: CPython's reference counting finalizes the
+	// paused generators only they referred to there.
+	if handledPaused && err == nil {
+		finalizeDropped(false)
+	}
 	return f.runFinally(n, c, err)
 }
 
@@ -928,7 +974,7 @@ func (f *frame) execTry(n *Node) (ctlFlow, error) {
 // ended with c and err: an exception passing through is being handled
 // while it runs, and a return, break or continue there replaces it.
 func (f *frame) runFinally(n *Node, c ctlFlow, err error) (ctlFlow, error) {
-	if len(n.Finalbody) == 0 || err == errGenStopped {
+	if len(n.Finalbody) == 0 {
 		return c, err
 	}
 	saved := f.ret
@@ -1050,7 +1096,12 @@ func (f *frame) del(t *Node) error {
 		if err != nil {
 			return err
 		}
-		return pyDelattr(o, t.ID)
+		dropping := isPausedGen(peekAttr(o, t.ID))
+		err = pyDelattr(o, t.ID)
+		if dropping {
+			finalizeDropped(false)
+		}
+		return err
 	case "Subscript":
 		o, err := f.eval(t.A)
 		if err != nil {
@@ -1060,7 +1111,12 @@ func (f *frame) del(t *Node) error {
 		if err != nil {
 			return err
 		}
-		return pyDelitem(o, k)
+		dropping := isPausedGen(peekItem(o, k))
+		err = pyDelitem(o, k)
+		if dropping {
+			finalizeDropped(false)
+		}
+		return err
 	case "Tuple", "List":
 		for _, e := range t.L1 {
 			if err := f.del(e); err != nil {
@@ -1081,7 +1137,12 @@ func (f *frame) assign(t *Node, v Value) error {
 		if err != nil {
 			return err
 		}
-		return pySetattr(o, t.ID, v)
+		dropping := isPausedGen(peekAttr(o, t.ID))
+		err = pySetattr(o, t.ID, v)
+		if dropping {
+			finalizeDropped(false)
+		}
+		return err
 	case "Subscript":
 		o, err := f.eval(t.A)
 		if err != nil {
@@ -1091,7 +1152,12 @@ func (f *frame) assign(t *Node, v Value) error {
 		if err != nil {
 			return err
 		}
-		return pySetitem(o, k, v)
+		dropping := isPausedGen(peekItem(o, k))
+		err = pySetitem(o, k, v)
+		if dropping {
+			finalizeDropped(false)
+		}
+		return err
 	case "Tuple", "List":
 		return f.unpack(t.L1, v)
 	case "Starred":
@@ -1835,9 +1901,8 @@ outer:
 }
 
 // genState is the link between a running generator body and its
-// generator object. Neither it nor the body's frame refers to the generator
-// object, so that a generator nobody refers to any more can be collected
-// while its body is paused.
+// generator. It does not refer to the generator object (genV), so that the
+// object of a paused generator nobody refers to any more can be collected.
 type genState struct {
 	yield func(Value, error) bool
 	// sent is the value send() passes to the paused yield expression;
@@ -1854,68 +1919,24 @@ type genState struct {
 	retval Value
 }
 
-// errGenStopped ends a paused generator body that will never be resumed:
-// the body unwinds without running any more Python code (no except
-// handler, finally block or __exit__).
-var errGenStopped = &excV{Class: "GeneratorExit"}
-
-// genBody is what ends a generator body: stop (from iter.Pull2) unwinds a
-// paused body with errGenStopped, run with the body's own exception state
-// and frame.
-type genBody struct {
-	stop  func()
-	st    *genState
-	frame *frame
-}
-
-// release ends the body: at once if it never started or has finished,
-// else by unwinding it from its paused yield without running Python code.
-// The interpreter's exception state and current frame are those of the
-// body while it unwinds, and are restored afterwards.
-func (b *genBody) release() {
-	outer := interp.handled
-	interp.handled = append([]*excV(nil), b.st.handled...)
-	b.st.handled = nil
-	leave := b.frame.enter()
-	b.stop()
-	leave()
-	b.frame.back = nil
-	interp.handled = outer
-}
-
-// dropped holds the bodies of the generators collected while paused,
-// which releaseDropped ends on the interpreter's goroutine.
-var dropped struct {
-	sync.Mutex
-	bodies []*genBody
-}
-
-// dropBody queues the body of a collected generator object; it runs on the
-// goroutine of the runtime's cleanups, so it only queues.
-func dropBody(b *genBody) {
-	dropped.Lock()
-	dropped.bodies = append(dropped.bodies, b)
-	dropped.Unlock()
-}
-
-// releaseDropped ends the bodies of the generators collected since the
-// last call.
-func releaseDropped() {
-	dropped.Lock()
-	bodies := dropped.bodies
-	dropped.bodies = nil
-	dropped.Unlock()
-	for _, b := range bodies {
-		b.release()
-	}
-}
-
 // genV is a generator object, made by a generator expression or by calling a
-// generator function.
+// generator function: a handle on the generator itself (genCore). Only
+// Python code refers to the handle, so that it can tell when a paused
+// generator has become unreachable, when CPython would finalize it (see
+// pygenfinal.go).
 type genV struct {
-	qual    string
+	*genCore
+}
+
+// genCore is a generator: its body, which runs as a coroutine started at
+// the first resume, and its state.
+type genCore struct {
+	qual string
+	// seq is the body as an iterator; next and stop are its coroutine
+	// once started.
+	seq     iter.Seq2[Value, error]
 	next    func() (Value, error, bool)
-	body    *genBody
+	stop    func()
 	state   *genState
 	started bool
 	running bool
@@ -1923,25 +1944,46 @@ type genV struct {
 	// frame is the frame the body runs in.
 	frame *frame
 	// creator is the frame that was running when the generator was made,
-	// serial the number of generators made before it.
-	creator *frame
-	serial  uint64
+	// owner the frame of the code that made it (the creator, or the frame
+	// a comprehension running there is inlined in), both weak: a paused
+	// generator does not keep the frames that made it, and their
+	// variables, alive. serial is the number of generators made before it.
+	creator, owner weak.Pointer[frame]
+	serial         uint64
 	// kind is the type name: generator, coroutine or async_generator.
 	kind string
 	// awaited is set once a coroutine has been awaited.
 	awaited bool
+	// regIndex is the generator's place among the paused generators
+	// (interp.paused), -1 when it is not paused; handle is the weak
+	// reference to its object.
+	regIndex int
+	handle   weak.Pointer[genV]
 }
 
 func (g *genV) pyType() string { return g.kind }
 
 func (g *genV) repr(*reprState) (string, error) {
-	return "<" + g.kind + " object " + g.qual + " at " + objAddr(g) + ">", nil
+	return "<" + g.kind + " object " + g.qual + " at " + objAddr(g.genCore) + ">", nil
+}
+
+// finish ends the body's coroutine once the body has finished (or never
+// started): the generator is done and no longer paused.
+// The finished coroutine is let go of, and with it what its body referred
+// to, as CPython clears a finished generator's frame.
+func (g *genCore) finish() {
+	g.done = true
+	if g.stop != nil {
+		g.stop()
+	}
+	g.next, g.stop, g.seq = nil, nil, nil
+	unpause(g)
 }
 
 // resume runs the body to its next yield, with sent as the value of the
 // paused yield expression (or thrown raised there). more is false when the
 // body finished.
-func (g *genV) resume(sent Value, thrown error) (Value, bool, error) {
+func (g *genCore) resume(sent Value, thrown error) (Value, bool, error) {
 	st := g.state
 	if g.done {
 		// Only the call that finished the body reports its return value;
@@ -1956,20 +1998,23 @@ func (g *genV) resume(sent Value, thrown error) (Value, bool, error) {
 		return nil, false, valueErr("generator already executing")
 	}
 	if !g.started && thrown != nil {
-		g.done = true
-		g.body.release()
+		// An exception thrown into a generator that has not started ends
+		// it without running its body.
+		g.finish()
 		return nil, false, thrown
 	}
-	g.started = true
-	st.sent, st.thrown = sent, thrown
 	// A generator's frame counts towards the recursion limit while it
-	// runs; at the limit the frame is left without running its handlers,
-	// and the generator is finished.
+	// runs: at the limit RecursionError is raised before the frame is
+	// entered, and the generator stays as it was.
 	if interp.depth >= interp.recursionLimit {
-		g.done = true
-		g.body.release()
 		return nil, false, newPyErr("RecursionError", "maximum recursion depth exceeded")
 	}
+	if !g.started {
+		g.started = true
+		g.next, g.stop = iter.Pull2(g.seq)
+		g.seq = nil
+	}
+	st.sent, st.thrown = sent, thrown
 	interp.depth++
 	g.running = true
 	// The body runs with its own exception state on top of the caller's,
@@ -1987,13 +2032,13 @@ func (g *genV) resume(sent Value, thrown error) (Value, bool, error) {
 	g.running = false
 	interp.depth--
 	if !ok || err != nil {
-		g.done = true
-		g.body.release()
+		g.finish()
 		if err != nil {
 			return nil, false, err
 		}
 		return nil, false, nil
 	}
+	pause(g)
 	return v, true, nil
 }
 
@@ -2005,10 +2050,9 @@ func (g *genV) iter() (iterator, error) {
 }
 
 // close is generator.close(): GeneratorExit is raised at the paused yield.
-func (g *genV) close() error {
+func (g *genCore) close() error {
 	if !g.started || g.done {
-		g.done = true
-		g.body.release()
+		g.finish()
 		return nil
 	}
 	_, more, err := g.resume(none, newExc("GeneratorExit", nil))
@@ -2170,16 +2214,21 @@ func startGenerator(qual string, f *frame, body func() (Value, error)) *genV {
 // startGeneratorKind is startGenerator for a generator, a coroutine or an
 // asynchronous generator (kind).
 func startGeneratorKind(kind, qual string, f *frame, body func() (Value, error)) *genV {
-	releaseDropped()
 	st := &genState{sent: none}
 	f.gen = st
 	seq := iter.Seq2[Value, error](func(yield func(Value, error) bool) {
+		// A paused body whose frame is cleared unwinds from its yield
+		// without running any more of its code (see clearFrame).
+		defer func() {
+			if r := recover(); r != nil {
+				if _, cleared := r.(frameCleared); !cleared {
+					panic(r)
+				}
+			}
+		}()
 		st.yield = yield
 		v, err := body()
 		if err != nil {
-			if err == errGenStopped {
-				return
-			}
 			if isExc(err, "StopIteration") {
 				re := newPyErr("RuntimeError", "generator raised StopIteration")
 				stop := asExc(err)
@@ -2193,16 +2242,14 @@ func startGeneratorKind(kind, qual string, f *frame, body func() (Value, error))
 			st.retval = v
 		}
 	})
-	next, stop := iter.Pull2(seq)
 	interp.generators++
-	g := &genV{kind: kind, qual: qual, state: st, frame: f, creator: interp.cur, serial: interp.generators,
-		next: next, body: &genBody{stop: stop, st: st, frame: f}}
-	// A generator object collected while its body is paused gets that body
-	// ended, by releaseDropped on the interpreter's goroutine, without
-	// running any of its Python code: CPython would run the finally blocks
-	// when the last reference went, which this runtime cannot tell, so they
-	// do not run at all rather than at some other point.
-	runtime.AddCleanup(g, dropBody, g.body)
+	var creator, owner weak.Pointer[frame]
+	if interp.cur != nil {
+		creator, owner = weak.Make(interp.cur), weak.Make(interp.cur.codeFrame())
+	}
+	g := &genV{genCore: &genCore{kind: kind, qual: qual, seq: seq, state: st, frame: f, creator: creator,
+		owner: owner, serial: interp.generators, regIndex: -1}}
+	g.handle = weak.Make(g)
 	return g
 }
 
@@ -2213,7 +2260,7 @@ func (f *frame) yieldValue(v Value) (Value, error) {
 		return nil, newPyErr("SyntaxError", "'yield' outside function")
 	}
 	if !st.yield(v, nil) {
-		return nil, errGenStopped
+		panic(frameCleared{})
 	}
 	if st.thrown != nil {
 		e := st.thrown
@@ -2242,6 +2289,20 @@ func (f *frame) evalGenExp(n *Node) (Value, error) {
 			return err
 		})
 	}), nil
+}
+
+// evalTemporaries evaluates an expression whose value is kept (an argument
+// of a call): a generator made while evaluating it that is paused when it
+// has been evaluated, and is not the value itself, was a temporary of the
+// expression, which CPython's reference counting finalizes there (3 in
+// gen(), any(x for x in gen())).
+func (f *frame) evalTemporaries(n *Node) (Value, error) {
+	made := interp.generators
+	v, err := f.eval(n)
+	if err == nil && !isPausedGen(v) && pausedSince(made, f.codeFrame()) {
+		finalizeDropped(false)
+	}
+	return v, err
 }
 
 // evalCallee evaluates the function of a call. A method called on an
@@ -2365,11 +2426,6 @@ func (f *frame) delegate(src Value) (Value, error) {
 			if yerr == nil {
 				sent = r
 				continue
-			}
-			// A delegating body that is being released leaves the inner
-			// generator as it is: it is a generator object of its own.
-			if yerr == errGenStopped {
-				return nil, yerr
 			}
 			// close() of the delegating generator closes the inner one;
 			// throw() passes the exception on to it.
@@ -2606,20 +2662,36 @@ func (fn *funcV) call(args []Value, kw *dictV) (Value, error) {
 	if interp.depth >= interp.recursionLimit {
 		return nil, newPyErr("RecursionError", "maximum recursion depth exceeded")
 	}
+	v, madePaused, err := f.run()
+	// The frame is gone: CPython's reference counting finalizes the paused
+	// generators the frame alone referred to as it returns. A frame an
+	// exception left stays referred to by its traceback.
+	if madePaused && err == nil {
+		finalizeDropped(false)
+	}
+	return v, err
+}
+
+// run runs the body of a function frame; madePaused reports whether the
+// frame made generators that are paused when it returns.
+func (f *frame) run() (v Value, madePaused bool, err error) {
 	interp.depth++
 	defer func() { interp.depth-- }()
 	defer f.enter()()
+	defer func() { madePaused = f.pausedMade > 0 }()
+	code := f.fn.code
 	if code.expr != nil {
-		return f.eval(code.expr)
+		v, err := f.eval(code.expr)
+		return v, false, err
 	}
 	c, err := f.execBlock(code.body)
 	if err != nil {
-		return nil, err
+		return nil, false, err
 	}
 	if c == ctlReturn {
-		return f.ret, nil
+		return f.ret, false, nil
 	}
-	return none, nil
+	return none, false, nil
 }
 
 func (f *frame) evalCall(n *Node) (Value, error) {
@@ -2627,6 +2699,7 @@ func (f *frame) evalCall(n *Node) (Value, error) {
 	if err != nil {
 		return nil, err
 	}
+	made := interp.generators
 	args := make([]Value, 0, len(n.L1))
 	deferredType := ""
 	for _, a := range n.L1 {
@@ -2649,7 +2722,7 @@ func (f *frame) evalCall(n *Node) (Value, error) {
 			args = append(args, items...)
 			continue
 		}
-		v, err := f.eval(a)
+		v, err := f.evalTemporaries(a)
 		if err != nil {
 			return nil, err
 		}
@@ -2712,7 +2785,14 @@ func (f *frame) evalCall(n *Node) (Value, error) {
 		}
 		return nil, typeErr("%s argument after * must be an iterable, not %s", name, deferredType)
 	}
-	return callValue(&callCtx{f: f}, fnv, args, kw)
+	r, err := callValue(&callCtx{f: f}, fnv, args, kw)
+	// The arguments are dropped when the call returns: a generator they
+	// made that the callee left paused, and kept no reference to, is
+	// finalized there, as by CPython's reference counting.
+	if pausedSince(made, f.codeFrame()) {
+		finalizeDropped(false)
+	}
+	return r, err
 }
 
 // funcStr is _PyObject_FunctionStr: the callee's qualified name (with its

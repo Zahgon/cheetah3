@@ -10,6 +10,7 @@ package py
 import (
 	"math"
 	"math/big"
+	"slices"
 )
 
 // methodsSeqFind returns the index of the first item in items[start:stop] equal to
@@ -179,7 +180,7 @@ func init() {
 				return nil, newPyErr("IndexError", "pop index out of range")
 			}
 			v := l.items[i]
-			l.items = append(l.items[:i], l.items[i+1:]...)
+			l.items = slices.Delete(l.items, i, i+1)
 			return v, nil
 		},
 		"remove": func(l *listV, args []Value, kw *dictV) (Value, error) {
@@ -193,7 +194,7 @@ func init() {
 			if i < 0 {
 				return nil, valueErr("list.remove(x): x not in list")
 			}
-			l.items = append(l.items[:i], l.items[i+1:]...)
+			l.items = slices.Delete(l.items, i, i+1)
 			return none, nil
 		},
 		"reverse": func(l *listV, args []Value, kw *dictV) (Value, error) {

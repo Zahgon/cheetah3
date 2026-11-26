@@ -191,10 +191,11 @@ func exceptionLine(exc Value) string {
 	return name + ": " + text
 }
 
-// writeUnraisable is PyErr_WriteUnraisable as the default
+// WriteUnraisable is PyErr_WriteUnraisable as the default
 // sys.unraisablehook reports it on stderr: an exception raised where nothing
-// can catch it, such as in finalizing the generator obj.
-func writeUnraisable(obj Value, err error) {
+// can catch it, such as in finalizing the generator obj, or one a caller
+// deliberately does not propagate.
+func WriteUnraisable(obj Value, err error) {
 	x := asExc(err)
 	what, rerr := pyRepr(obj)
 	if rerr != nil {

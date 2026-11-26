@@ -250,9 +250,6 @@ func templateCompile(a templateArgs) py.Value {
 			}
 			fileHash = py.String(h)
 		}
-		// Template.compile ignores an Exception raised making the hash
-		// (`except Exception: pass`): the template is then compiled without
-		// the compile cache.
 		err := guard(func() {
 			var b strings.Builder
 			for _, v := range []py.Value{py.Int(must(py.Hash(source))), fileHash, className, moduleName,
@@ -262,8 +259,15 @@ func templateCompile(a templateArgs) py.Value {
 			}
 			cacheHash = b.String()
 		})
-		if err != nil && !py.IsException(err) {
-			raise(err)
+		if err != nil {
+			if !py.IsException(err) {
+				raise(err)
+			}
+			// An Exception making the hash (an argument that cannot be
+			// hashed, a value whose str() fails) means the source is
+			// compiled without the compile cache: cacheHash stays empty, as
+			// Template.compile's `except Exception: pass` leaves it None.
+			cacheHash = ""
 		}
 	}
 
@@ -341,10 +345,14 @@ func templateCompile(a templateArgs) py.Value {
 		exc := py.ExceptionValue(err)
 		if isInstance(exc, py.Builtin("SyntaxError")) {
 			var parseErr py.Value
-			// Template.compile re-raises the SyntaxError itself when it
-			// cannot turn it into a ParseError (a bare except around
-			// genParserErrorFromPythonException).
+			// An Exception turning the SyntaxError into a ParseError means
+			// the SyntaxError itself is raised, with the generated code
+			// attached, as Template.compile's `except Exception: raise e`
+			// around genParserErrorFromPythonException does.
 			if gerr := guard(func() { parseErr = genParserErrorFromPythonException(source, file, codeStr, exc) }); gerr != nil {
+				if !py.IsException(gerr) {
+					raise(gerr)
+				}
 				setAttr(exc, "generatedModuleCode", code)
 				raise(err)
 			}

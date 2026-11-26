@@ -136,12 +136,20 @@ func (d *dictV) delStr(key string) {
 	}
 }
 
-// removeAt removes the item at position i, keeping the order of the others.
+// removeAt removes the item at position i, keeping the order of the others,
+// into new arrays: iterators reading the old ones are unaffected, and no
+// array of the dict keeps the removed key and value alive.
 func (d *dictV) removeAt(i int) {
-	d.keys = append(d.keys[:i:i], d.keys[i+1:]...)
-	d.vals = append(d.vals[:i:i], d.vals[i+1:]...)
-	d.hashes = append(d.hashes[:i:i], d.hashes[i+1:]...)
+	d.keys = without(d.keys, i)
+	d.vals = without(d.vals, i)
+	d.hashes = without(d.hashes, i)
 	d.reindex()
+}
+
+// without is a new slice of the items of s but the one at i.
+func without[T any](s []T, i int) []T {
+	out := make([]T, 0, len(s)-1)
+	return append(append(out, s[:i]...), s[i+1:]...)
 }
 
 // reindex rebuilds index from hashes.

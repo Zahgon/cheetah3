@@ -35,9 +35,19 @@ func (f *frame) exec(n *Node) (ctlFlow, error) {
 	if n.HasPos {
 		f.line = n.Lineno
 	}
+	made := interp.generators
 	c, err := f.execNode(n)
 	if err != nil {
 		noteTraceback(f, n, err)
+	}
+	// A generator a simple statement made and left paused, without storing
+	// it, was a temporary of the statement: CPython's reference counting
+	// finalizes it when the statement ends.
+	switch n.Kind {
+	case "Expr", "Assign", "AugAssign", "AnnAssign":
+		if err == nil && pausedSince(made, f.codeFrame()) {
+			finalizeDropped(false)
+		}
 	}
 	return c, err
 }
@@ -60,7 +70,7 @@ func noteTraceback(f *frame, n *Node, err error) { noteTracebackLine(f, instruct
 // noteTracebackLine is noteTraceback for an instruction on the given line.
 func noteTracebackLine(f *frame, line int, err error) {
 	x, ok := err.(*excV)
-	if !ok || x == errGenStopped {
+	if !ok {
 		return
 	}
 	g := f.codeFrame()
@@ -120,7 +130,12 @@ func (f *frame) codeFrame() *frame {
 func (f *frame) codeObj() *codeV { return f.codeFrame().co }
 
 // enter makes f the running frame until the returned function runs.
+// Starting to run Python code from Go is a point where the paused
+// generators dropped since the last run are finalized.
 func (f *frame) enter() func() {
+	if interp.cur == nil {
+		finalizeDropped(true)
+	}
 	f.back = interp.cur
 	interp.cur = f
 	return func() { interp.cur = f.back }
@@ -130,7 +145,7 @@ func (f *frame) enter() func() {
 // being handled: its __context__ becomes x, unless that would make a cycle.
 func chainContext(err error, x *excV) {
 	e, ok := err.(*excV)
-	if !ok || e == x || e == errGenStopped || e.context != nil {
+	if !ok || e == x || e.context != nil {
 		return
 	}
 	for c := x; c != nil; c = c.context {

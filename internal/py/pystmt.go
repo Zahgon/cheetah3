@@ -181,9 +181,6 @@ func (f *frame) execWith(n *Node, i int) (ctlFlow, error) {
 		return f.execWith(n, i+1)
 	}()
 	if err != nil {
-		if err == errGenStopped {
-			return ctlNone, err
-		}
 		x := asExc(err)
 		pop := pushHandled(x)
 		r, eerr := callValue(nil, exit, []Value{excClass(x), x, none}, nil)

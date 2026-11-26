@@ -93,15 +93,20 @@
 //
 // # Generators
 //
-// A generator's body runs as a coroutine (iter.Pull2) and keeps its own
-// exception state, as CPython's frames do. A generator object that nothing
-// refers to any more while its body is paused has the body ended once it is
-// collected, without running any of its Python code: CPython runs the
-// finally blocks when the last reference goes away, which this runtime
-// cannot tell, so they do not run rather than run at another point. A
-// generator a for loop made itself (by calling a generator function or as a
-// generator expression in its iterable) is closed when the loop is left
-// early, as CPython's reference counting closes it there.
+// A generator's body runs as a coroutine (iter.Pull2), started when the
+// generator first runs, and keeps its own exception state, as CPython's
+// frames do. A paused generator that Python code can no longer reach is
+// finalized as CPython finalizes it: closed, GeneratorExit raised at its
+// yield so that its finally blocks and the __exit__ of its with statements
+// run, with what that raises reported as unraisable on stderr. It is
+// finalized where CPython's reference counting would drop it, when that is
+// known exactly: when the frame holding it returns, when the name, attribute
+// or item holding it is rebound or deleted, when a call it was a temporary
+// argument of returns, when the handler of an exception whose traceback
+// holds its frame ends, and when a for loop over it is left early; and at
+// the latest when Python code next starts to run from Go. Reachability is
+// decided by a collection at those points, never by when Go's collector
+// happens to run, so the output does not depend on it.
 //
 // # Functions and code objects
 //

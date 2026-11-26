@@ -180,15 +180,20 @@ func makeTemplateClass(c *cheetahClasses) {
 		return nil
 	})
 	t.def(self("shutdown"), func(a []py.Value) py.Value {
-		// Template.shutdown ignores an Exception from Servlet.shutdown
-		// (`except Exception: pass`); other exceptions propagate.
-		if _, err := py.Call(attr(c.servlet, "shutdown"), []py.Value{a[0]}, nil); err != nil && !py.IsException(err) {
-			raise(err)
+		servletShutdown := attr(c.servlet, "shutdown")
+		if _, err := py.Call(servletShutdown, []py.Value{a[0]}, nil); err != nil {
+			if !py.IsException(err) {
+				raise(err)
+			}
+			// An Exception from Servlet.shutdown does not stop the
+			// shutdown (Template.shutdown's `except Exception`): it is
+			// reported on standard error as an exception nobody can catch,
+			// and the reference cycles below are broken all the same. A
+			// BaseException that is not an Exception has propagated above.
+			py.WriteUnraisable(servletShutdown, err)
 		}
 		setAttr(a[0], "_CHEETAH__searchList", none)
-		if d := py.InstanceDict(a[0]); d != nil {
-			callMethod(d, "clear")
-		}
+		setAttr(a[0], "__dict__", py.EmptyDict())
 		return nil
 	})
 	varSpec := fn{params: []string{"self", "varName", "default", "autoCall"}, defaults: []py.Value{u, py.Bool(true)}}
@@ -316,9 +321,7 @@ func templateInit(a []py.Value) py.Value {
 
 // checkCompiledVersion is the version check of Template.__init__: a class
 // without _CHEETAH_versionTuple whose module records an older Cheetah
-// version than this one accepts is refused. An Exception raised by the check
-// itself (a module without __CHEETAH_version__, a malformed version) is
-// ignored, as Template.__init__'s `except Exception: pass` ignores it.
+// version than this one accepts is refused.
 func checkCompiledVersion(self py.Value) {
 	if hasAttr(self, "_CHEETAH_versionTuple") {
 		return
@@ -333,8 +336,15 @@ func checkCompiledVersion(self py.Value) {
 		minimum := cheetahMinCompatibleVersionTuple()
 		tooOld = must(py.Compare("<", tuple, minimum))
 	})
-	if err != nil && !py.IsException(err) {
-		raise(err)
+	if err != nil {
+		if !py.IsException(err) {
+			raise(err)
+		}
+		// An Exception raised by the check itself (a module without
+		// __CHEETAH_version__, a malformed version) means the version is
+		// not checked and the template is accepted, as Template.__init__'s
+		// `except Exception: pass` accepts it.
+		tooOld = false
 	}
 	if tooOld {
 		raise(py.Raise("AssertionError", py.String("This template was compiled with Cheetah version "+version+
