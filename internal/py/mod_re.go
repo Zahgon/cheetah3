@@ -125,7 +125,9 @@ func init() {
 			}
 			return nil, raise("TypeError", "expected string or bytes-like object, got '%s'", TypeName(buf[0]))
 		})
-		b.pyfn("purge", FuncSpec{}, func(args []Value, kwargs []Keyword) (Value, error) { return nil, nil })
+		// re.purge clears re's cache of compiled patterns; this module
+		// compiles each pattern when asked and keeps no such cache.
+		b.pyfn("purge", FuncSpec{}, func(args []Value, kwargs []Keyword) (Value, error) { return None(), nil })
 	})
 }
 

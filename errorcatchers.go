@@ -21,6 +21,8 @@ func makeErrorCatcherClasses(c *cheetahClasses) {
 
 	base := newClassNS(errorCatchersModule, "ErrorCatcher")
 	base.set("_exceptionsToCatch", py.Tuple(c.notFound))
+	// The base ErrorCatcher keeps no state (its __init__ is `pass`);
+	// ListErrors adds its list of errors.
 	base.def(fn{name: "__init__", params: []string{"self", "templateObj"}}, func([]py.Value) py.Value { return nil })
 	base.def(fn{name: "exceptions", params: []string{"self"}}, func(a []py.Value) py.Value {
 		return attr(a[0], "_exceptionsToCatch")

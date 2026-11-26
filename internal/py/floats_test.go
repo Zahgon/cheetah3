@@ -15,7 +15,7 @@ import (
 
 // TestFloatResults calls the math functions and complex * and / on the
 // arguments of testdata/floats/cases.txt and compares each result bit for
-// bit with the one CPython gave (testdata/floats/record.py), or the
+// bit with the one CPython 3.12.15 gave, or the
 // exception class it raised.
 func TestFloatResults(t *testing.T) {
 	Init(Config{})

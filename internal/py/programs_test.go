@@ -14,7 +14,8 @@ import (
 	"testing"
 )
 
-// programOutcome is what testdata/record.py records for a program.
+// programOutcome is what CPython's command line did with a program: its
+// exit status, output and error output.
 type programOutcome struct {
 	Status int    `json:"status"`
 	Stdout string `json:"stdout"`
@@ -48,14 +49,12 @@ func runMain(path string) programOutcome {
 	return res
 }
 
-// TestPrograms runs the programs in testdata/programs and compares each
-// outcome with the one CPython recorded (testdata/record.py).
+// TestPrograms runs the programs in testdata/programs (prog.src, with the
+// outcome beside it in prog.json) and compares each outcome with the one
+// CPython 3.12.15 had running it as prog.py from its own directory: each is
+// written to a new directory as prog.py and run there.
 func TestPrograms(t *testing.T) {
-	dir, err := filepath.Abs(filepath.Join("testdata", "programs"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	files, err := filepath.Glob(filepath.Join(dir, "*.py"))
+	files, err := filepath.Glob(filepath.Join("testdata", "programs", "*.src"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -68,14 +67,14 @@ func TestPrograms(t *testing.T) {
 			t.Error(err)
 		}
 	}()
-	same, total := 0, 0
+	same := 0
 	for _, f := range files {
-		total++
-		abs, err := filepath.Abs(f)
+		name := strings.TrimSuffix(filepath.Base(f), ".src")
+		src, err := os.ReadFile(f)
 		if err != nil {
 			t.Fatal(err)
 		}
-		data, err := os.ReadFile(strings.TrimSuffix(abs, ".py") + ".json")
+		data, err := os.ReadFile(strings.TrimSuffix(f, ".src") + ".json")
 		if err != nil {
 			t.Errorf("%s: no .json outcome beside it", f)
 			continue
@@ -84,18 +83,29 @@ func TestPrograms(t *testing.T) {
 		if err := json.Unmarshal(data, &want); err != nil {
 			t.Fatal(err)
 		}
-		if err := os.Chdir(filepath.Dir(abs)); err != nil {
+		run := t.TempDir()
+		prog := filepath.Join(run, name+".py")
+		if err := os.WriteFile(prog, src, 0o644); err != nil {
 			t.Fatal(err)
 		}
-		got := runMain(abs)
+		if err := os.Chdir(run); err != nil {
+			t.Fatal(err)
+		}
+		got := runMain(prog)
+		if err := os.Chdir(wd); err != nil {
+			t.Fatal(err)
+		}
 		if got != want {
-			t.Errorf("%s: status %d, want %d\nstderr %q\n  want %q\n%s", filepath.Base(f), got.Status, want.Status,
+			t.Errorf("%s: status %d, want %d\nstderr %q\n  want %q\n%s", name, got.Status, want.Status,
 				got.Stderr, want.Stderr, firstDifference(got.Stdout, want.Stdout))
 			continue
 		}
 		same++
 	}
-	t.Logf("%d of %d programs identical", same, total)
+	if len(files) == 0 {
+		t.Fatal("no programs in testdata/programs")
+	}
+	t.Logf("%d of %d programs identical", same, len(files))
 }
 
 // firstDifference describes the first line where two outputs differ.

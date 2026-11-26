@@ -225,15 +225,17 @@ func macroArgs(args string) py.Value {
 	return must(code.Eval(globals))
 }
 
-// macroParams is inspect.getargs(macro.__func__.__code__)[0]: the names of
-// the positional and keyword parameters of a bound method.
+// macroParams is inspect.getargs(co)[0] of the macro's code object co, as
+// the parser picks it: that of a bound method's __func__, of a callable
+// object's __call__.__func__, or the macro's own __code__.
 func macroParams(m py.Value) []string {
 	var code py.Value
-	if f, err := py.GetAttr(m, "__func__"); err == nil {
-		code = attr(f, "__code__")
-	} else if c, err := py.GetAttr(attr(m, "__call__"), "__func__"); err == nil {
-		code = attr(c, "__code__")
-	} else {
+	switch {
+	case isInstance(m, attr(must(py.ImportModule("types", "")), "MethodType")):
+		code = attr(attr(m, "__func__"), "__code__")
+	case hasAttr(m, "__call__") && hasAttr(attr(m, "__call__"), "__func__"):
+		code = attr(attr(attr(m, "__call__"), "__func__"), "__code__")
+	default:
 		code = attr(m, "__code__")
 	}
 	n := intArg(attr(code, "co_argcount")) + intArg(attr(code, "co_kwonlyargcount"))

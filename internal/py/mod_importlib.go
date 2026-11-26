@@ -28,6 +28,8 @@ func init() {
 			}
 			return ImportModule(name, pkg)
 		})
+		// The path finder here reads the directories at each import and
+		// keeps no cache, so there is nothing to invalidate.
 		b.pyfn("invalidate_caches", FuncSpec{}, func(args []Value, kwargs []Keyword) (Value, error) {
 			return nil, ArgsNone("invalidate_caches", args, kwargs)
 		})

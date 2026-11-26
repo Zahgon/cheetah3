@@ -80,8 +80,8 @@ func methodsHasKw(kw *dictV) bool { return kw != nil && kw.Len() > 0 }
 
 // methodsArgsNone checks a METH_NOARGS call.
 func methodsArgsNone(qual string, args []Value, kw *dictV) error {
-	if methodsHasKw(kw) {
-		return typeErr("%s() takes no keyword arguments", qual)
+	if err := noKw(qual, kw); err != nil {
+		return err
 	}
 	if len(args) > 0 {
 		return typeErr("%s() takes no arguments (%d given)", qual, len(args))
@@ -91,8 +91,8 @@ func methodsArgsNone(qual string, args []Value, kw *dictV) error {
 
 // methodsArgsOne checks a METH_O call.
 func methodsArgsOne(qual string, args []Value, kw *dictV) error {
-	if methodsHasKw(kw) {
-		return typeErr("%s() takes no keyword arguments", qual)
+	if err := noKw(qual, kw); err != nil {
+		return err
 	}
 	if len(args) != 1 {
 		return typeErr("%s() takes exactly one argument (%d given)", qual, len(args))
@@ -103,8 +103,8 @@ func methodsArgsOne(qual string, args []Value, kw *dictV) error {
 // methodsArgsPos checks an Argument Clinic call with positional-only parameters
 // (_PyArg_NoKwnames, then _PyArg_CheckPositional).
 func methodsArgsPos(qual string, min, max int, args []Value, kw *dictV) error {
-	if methodsHasKw(kw) {
-		return typeErr("%s() takes no keyword arguments", qual)
+	if err := noKw(qual, kw); err != nil {
+		return err
 	}
 	return methodsCheckPositional(qual[strings.IndexByte(qual, '.')+1:], len(args), min, max)
 }
@@ -130,8 +130,8 @@ func methodsCheckPositional(name string, n, min, max int) error {
 
 // methodsArgsTuple checks a METH_VARARGS call parsed by PyArg_ParseTuple.
 func methodsArgsTuple(name string, min, max int, args []Value, kw *dictV) error {
-	if methodsHasKw(kw) {
-		return typeErr("%s() takes no keyword arguments", name)
+	if err := noKw(name, kw); err != nil {
+		return err
 	}
 	if n := len(args); n < min {
 		return typeErr("%s() takes at least %d argument%s (%d given)", name, min, plural(min), n)

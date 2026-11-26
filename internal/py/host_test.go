@@ -17,10 +17,12 @@ import (
 )
 
 // hostRun is the directory a host case's files are laid out in, the first
-// directory of sys.path and the working directory of its program.
+// directory of sys.path and the working directory of its program. It is the
+// directory the cases ran in under CPython: their expected outputs name it.
 const hostRun = "/tmp/cheetah/run"
 
-// hostCase is one line of testdata/host/*.jsonl (see record.py there).
+// hostCase is one line of testdata/host/*.jsonl, with what CPython 3.12 did
+// with it.
 type hostCase struct {
 	ID     string            `json:"id"`
 	Src    string            `json:"src"`
@@ -61,7 +63,9 @@ func layOut(t *testing.T, files, bfiles map[string]string) {
 }
 
 // runHostCase runs a case's program as __main__ with the module hostlib
-// written in Go, and reports what record.py records.
+// written in Go, and reports what was recorded for it under CPython: the
+// output, and the exception that escaped with its traceback in the case's
+// files, cause, context and syntax error position.
 func runHostCase(t *testing.T, c hostCase) map[string]any {
 	t.Helper()
 	layOut(t, c.Files, c.BFiles)

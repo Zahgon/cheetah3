@@ -261,7 +261,7 @@ func reduceEx(self Value, protocol int) (Value, error) {
 	return newTuple([]Value{copyregReconstructor(), newTuple([]Value{k, objectClass, none}), state}), nil
 }
 
-// baseExceptionAttr is an attribute of the class BaseException: the data
+// baseExceptionAttr is an attribute of BaseException instances and their class: the data
 // descriptors of args, __cause__, __context__, __suppress_context__ and
 // __traceback__, and the methods add_note, with_traceback, __reduce__ and
 // __setstate__, which call the instance's own.

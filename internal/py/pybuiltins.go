@@ -28,7 +28,7 @@ func cls(name string, base *classV, construct func(c *callCtx, args []Value, kw 
 
 // noKw is the check of builtins that take no keyword arguments.
 func noKw(name string, kw *dictV) error {
-	if kw != nil && kw.Len() > 0 {
+	if methodsHasKw(kw) {
 		return typeErr("%s() takes no keyword arguments", name)
 	}
 	return nil

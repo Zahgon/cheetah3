@@ -52,7 +52,7 @@ func structTime(t time.Time) Value {
 // current time when it is None or absent, else the number of seconds since
 // the epoch, rounded towards minus infinity (_PyTime_ObjectToTime_t).
 func secondsArg(fn string, args []Value, kwargs []Keyword) (time.Time, error) {
-	if err := tupleArgs(fn, 0, 1, args, kwargs); err != nil {
+	if err := methodsArgsTuple(fn, 0, 1, args, kwDict(kwargs)); err != nil {
 		return time.Time{}, err
 	}
 	if len(args) == 0 || IsNone(args[0]) {
@@ -80,27 +80,6 @@ func secondsArg(fn string, args []Value, kwargs []Keyword) (time.Time, error) {
 		return time.Time{}, raise("OverflowError", "timestamp out of range for platform time_t")
 	}
 	return time.Unix(n.Int64(), 0), nil
-}
-
-// tupleArgs is the argument check of a function parsing its arguments with
-// PyArg_ParseTuple: no keywords, and min to max positional arguments.
-func tupleArgs(fn string, min, max int, args []Value, kwargs []Keyword) error {
-	if err := NoKeywords(fn, kwargs); err != nil {
-		return err
-	}
-	plural := func(n int) string {
-		if n == 1 {
-			return ""
-		}
-		return "s"
-	}
-	switch {
-	case len(args) < min:
-		return raise("TypeError", "%s() takes at least %d argument%s (%d given)", fn, min, plural(min), len(args))
-	case len(args) > max:
-		return raise("TypeError", "%s() takes at most %d argument%s (%d given)", fn, max, plural(max), len(args))
-	}
-	return nil
 }
 
 // tupleTime is gettmarg: the broken-down time of a struct_time or a
@@ -339,7 +318,7 @@ func init() {
 			return floatV(float64(t.Unix())), nil
 		})
 		b.fn("strftime", func(args []Value, kwargs []Keyword) (Value, error) {
-			if err := tupleArgs("strftime", 1, 2, args, kwargs); err != nil {
+			if err := methodsArgsTuple("strftime", 1, 2, args, kwDict(kwargs)); err != nil {
 				return nil, err
 			}
 			format, ok := AsString(args[0])

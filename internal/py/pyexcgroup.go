@@ -40,8 +40,8 @@ func groupExceptions(e *excV) []*excV {
 // checks of the arguments, and ExceptionGroup in place of
 // BaseExceptionGroup when every exception is an Exception.
 func newExcGroup(cls *classV, args []Value, kw *dictV) (*excV, error) {
-	if kw != nil && kw.Len() > 0 {
-		return nil, typeErr("BaseExceptionGroup.__new__() takes no keyword arguments")
+	if err := noKw("BaseExceptionGroup.__new__", kw); err != nil {
+		return nil, err
 	}
 	if len(args) != 2 {
 		return nil, typeErr("BaseExceptionGroup.__new__() takes exactly 2 arguments (%d given)", len(args))

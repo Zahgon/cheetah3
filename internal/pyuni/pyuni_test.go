@@ -30,7 +30,7 @@ func esc(s []rune) string {
 	return strings.Join(parts, " ")
 }
 
-// dumpLine is gen/dump.py's line(): every predicate and mapping of one code point.
+// dumpLine is one line of the reference dump: every predicate and mapping of one code point.
 func dumpLine(c rune) string {
 	preds := []bool{
 		IsAlpha(c), IsDecimal(c), IsDigit(c), IsNumeric(c), IsAlnum(c), IsSpace(c), IsPrintable(c),
@@ -50,7 +50,7 @@ func dumpLine(c rune) string {
 }
 
 // TestAllCodePoints compares every predicate and mapping of all 0x110000 code points with the
-// dump CPython 3.12 produced (gen/dump.py), through its sha256. Set PYUNI_DUMP to the full dump
+// dump CPython 3.12.15 produced, through its sha256. Set PYUNI_DUMP to the full dump
 // to see the differing lines.
 func TestAllCodePoints(t *testing.T) {
 	want, err := os.ReadFile("testdata/codepoints.sha256")
@@ -192,7 +192,7 @@ func TestKnownValues(t *testing.T) {
 }
 
 // TestNames compares Name for every code point with CPython 3.12's unicodedata.name (through
-// the sha256 gen/gen_names.py recorded) and checks that Lookup inverts it.
+// the sha256 recorded from it) and checks that Lookup inverts it.
 func TestNames(t *testing.T) {
 	want, err := os.ReadFile("testdata/names.sha256")
 	if err != nil {
@@ -241,7 +241,7 @@ func TestNames(t *testing.T) {
 
 // TestNormalize compares TitleRune and NFKC of every code point but the surrogates with
 // CPython 3.12's str.title and unicodedata.normalize('NFKC') (through the sha256
-// gen/dump_normalize.py recorded), and NFKC of strings whose characters compose or reorder.
+// recorded from them), and NFKC of strings whose characters compose or reorder.
 func TestNormalize(t *testing.T) {
 	want, err := os.ReadFile("testdata/normalize.sha256")
 	if err != nil {

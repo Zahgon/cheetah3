@@ -11,6 +11,7 @@ import (
 	"bufio"
 	"io"
 	"math"
+	"os"
 	"sort"
 	"strconv"
 	"strings"
@@ -19,8 +20,9 @@ import (
 // Config is what Init starts the interpreter with.
 type Config struct {
 	// Stdin is what input() reads lines from, Stdout is where print()
-	// writes when no file is given and Stderr is where warnings are shown.
-	// Nil means no input or no output.
+	// writes when no file is given and Stderr is where warnings and
+	// unraisable exceptions are reported. Nil means the process's standard
+	// input, output and error, as for CPython.
 	Stdin          io.Reader
 	Stdout, Stderr io.Writer
 	// LauncherFrames is the number of Python frames the program that
@@ -67,13 +69,13 @@ func Init(cfg Config) {
 	interp.depth = cfg.LauncherFrames
 	interp.recursionLimit = defaultRecursionLimit
 	if cfg.Stdin == nil {
-		cfg.Stdin = strings.NewReader("")
+		cfg.Stdin = os.Stdin
 	}
 	if cfg.Stdout == nil {
-		cfg.Stdout = io.Discard
+		cfg.Stdout = os.Stdout
 	}
 	if cfg.Stderr == nil {
-		cfg.Stderr = io.Discard
+		cfg.Stderr = os.Stderr
 	}
 	interp.stdin = bufio.NewReader(cfg.Stdin)
 	interp.stdout = cfg.Stdout

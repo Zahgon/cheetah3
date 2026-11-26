@@ -147,9 +147,9 @@ try:
     o.x = 1
 except AttributeError as e:
     print(e)
-class Empty: pass
-e = Empty()
-print(repr(e).startswith("<__main__.Empty object at 0x"), e == e, e != Empty(), vars(e))
+class Blank: pass
+e = Blank()
+print(repr(e).startswith("<__main__.Blank object at 0x"), e == e, e != Blank(), vars(e))
 print(getattr(e, "nope", "dflt"))
 try:
     getattr(e, "nope")

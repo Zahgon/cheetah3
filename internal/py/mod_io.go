@@ -603,7 +603,11 @@ func openFile(classes map[string]Value, args []Value, kwargs []Keyword) (Value, 
 	case !text:
 		className = "BufferedWriter"
 	}
-	return instance(classes[className], st)
+	obj, err := instance(classes[className], st)
+	if err != nil {
+		return nil, toError(closeAfterError(f, fromGoError(err)))
+	}
+	return obj, nil
 }
 
 // argTypeName is the type of a wrong argument as _PyArg_BadArgument names

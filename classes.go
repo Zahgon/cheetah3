@@ -126,11 +126,7 @@ func makeClasses(c *cheetahClasses) {
 	c.templateError = exceptionClass(templateModule, "Error", exc)
 	c.preprocessError = exceptionClass(templateModule, "PreprocessError", c.templateError)
 	c.compileCacheItem = newClassNS(templateModule, "CompileCacheItem").build(obj)
-	lock := newClassNS(templateModule, "Lock")
-	for _, name := range []string{"acquire", "release"} {
-		lock.def(fn{name: name, params: []string{"self"}}, func([]py.Value) py.Value { return nil })
-	}
-	c.lock = lock.build(obj)
+	c.lock = makeLockClass()
 	c.templatePreprocessor = makeTemplatePreprocessorClass()
 	makeServletClass(c)
 	makeTemplateClass(c)

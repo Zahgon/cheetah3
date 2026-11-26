@@ -19,6 +19,8 @@ func makeTransactionClasses(c *cheetahClasses) {
 		setAttr(a[0], "_outputChunks", py.List())
 		return nil
 	})
+	// DummyResponse writes to a list, so there is nothing to flush (its
+	// flush is `pass`).
 	resp.def(fn{name: "flush", params: []string{"self"}}, func([]py.Value) py.Value { return nil })
 	resp.def(fn{name: "safeConvert", params: []string{"self", "chunk"}}, func(a []py.Value) py.Value {
 		return safeConvert(a[1])

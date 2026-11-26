@@ -15,7 +15,7 @@ import (
 )
 
 // recordedCase is one line of a cases file: the input fields, and under
-// "expect" what CPython did with them (see the record.py beside the file).
+// "expect" what CPython 3.12.15 did with them.
 type recordedCase struct {
 	ID       string         `json:"id"`
 	Src      string         `json:"src"`

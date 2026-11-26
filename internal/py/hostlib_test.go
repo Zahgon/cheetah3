@@ -11,8 +11,8 @@ import (
 
 // The module hostlib, written in Go with the public interface of the package as a program
 // building on it would: classes Python code subclasses, functions reading the frame that calls
-// them, and modules made and run from Go. testdata/host/hostlib.py is its Python twin, which
-// the recorded cases ran on.
+// them, and modules made and run from Go. The recorded cases ran on a Python module of the
+// same interface under CPython.
 
 var registerHostlib sync.Once
 
@@ -326,8 +326,8 @@ func initHostlib(m Value) error {
 		"tp_name": func(args []Value, kwargs []Keyword) (Value, error) {
 			return String(TpName(args[0])), nil
 		},
-		"read_text": func(args []Value, kwargs []Keyword) (Value, error) {
-			buf, err := ParseArgs("read_text", []string{"path", "encoding"}, 1, 2, args, kwargs)
+		"read_file_text": func(args []Value, kwargs []Keyword) (Value, error) {
+			buf, err := ParseArgs("read_file_text", []string{"path", "encoding"}, 1, 2, args, kwargs)
 			if err != nil {
 				return nil, err
 			}

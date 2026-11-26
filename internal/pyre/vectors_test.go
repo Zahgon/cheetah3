@@ -212,7 +212,7 @@ func check(v *vector) []string {
 }
 
 // TestVectors runs the vectors of testdata/vectors.jsonl and compares the results with the
-// ones CPython 3.12 gives (testdata/record.py): compile result and compiled code,
+// ones CPython 3.12.15 gives: compile result and compiled code,
 // match/search/fullmatch spans, groups, lastindex, repr, finditer, split, sub and expand.
 func TestVectors(t *testing.T) {
 	f, err := os.Open("testdata/vectors.jsonl")

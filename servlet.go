@@ -53,6 +53,8 @@ func makeServletClass(c *cheetahClasses) {
 		}
 		return nil
 	})
+	// Servlet.shutdown has nothing to release (its body is `pass`); Template
+	// extends it.
 	s.def(fn{name: "shutdown", params: []string{"self"}}, func([]py.Value) py.Value { return nil })
 	s.def(fn{name: "serverSidePath", params: []string{"self", "path", "normpath", "abspath"},
 		defaults: []py.Value{py.None(), py.None(), py.None()}}, func(a []py.Value) py.Value {

@@ -20,6 +20,7 @@ type Value interface {
 // value is a Python value of the runtime.
 type value struct{ v py.Value }
 
+// pyValue marks value as the one implementation of Value.
 func (value) pyValue() {}
 
 // unwrap is the runtime value of v; a nil Value is None.

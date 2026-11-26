@@ -317,6 +317,7 @@ func formatterMethods(b *builder) *methods {
 			return GetItem(args[3], args[1])
 		})
 	def("check_unused_args", params([]string{"self", "used_args", "args", "kwargs"}),
+		// string.py's check_unused_args is `pass`: a hook for subclasses.
 		func([]Value, []Keyword) (Value, error) { return None(), nil })
 	def("format_field", params([]string{"self", "value", "format_spec"}),
 		func(args []Value, _ []Keyword) (Value, error) {

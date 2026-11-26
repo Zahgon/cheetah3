@@ -16,7 +16,8 @@ import (
 	"github.com/CheetahTemplate3/cheetah-go/internal/py"
 )
 
-// The fixtures are recorded from the original Cheetah by testdata/record.py.
+// The fixtures of testdata were recorded with the original Cheetah on CPython
+// 3.12.15.
 
 type fixture struct {
 	Name       string  `json:"name"`

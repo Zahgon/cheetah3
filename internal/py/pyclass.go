@@ -453,8 +453,8 @@ func initSubclass(k *classV, kw *dictV) error {
 		_, err := callValue(nil, bindDescriptor(m, nil, k), nil, kw)
 		return err
 	}
-	if kw != nil && kw.Len() > 0 {
-		return typeErr("%s.__init_subclass__() takes no keyword arguments", k.name)
+	if err := noKw(k.name+".__init_subclass__", kw); err != nil {
+		return err
 	}
 	return nil
 }
