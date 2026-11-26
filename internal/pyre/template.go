@@ -1,0 +1,133 @@
+// Ported from CPython 3.12 (Lib/re/_parser.py, Lib/re/_compiler.py, Modules/_sre/sre.c) to Go, 2026-11-25.
+// Copyright 2001 Python Software Foundation.
+// SPDX-License-Identifier: PSF-2.0
+
+package pyre
+
+import (
+	"fmt"
+	"github.com/CheetahTemplate3/cheetah-go/internal/pyuni"
+	"strconv"
+	"strings"
+)
+
+// template is a parsed replacement string: literal pieces with group references between them
+// (re._parser.parse_template followed by _sre.template).
+type template struct {
+	literals []string // len(groups)+1 pieces
+	groups   []int
+}
+
+func (t *template) expand(m *Match) string {
+	var b strings.Builder
+	b.WriteString(t.literals[0])
+	for i, g := range t.groups {
+		if s, ok := m.Group(g); ok {
+			b.WriteString(s)
+		}
+		b.WriteString(t.literals[i+1])
+	}
+	return b.String()
+}
+
+// compileTemplate is re._compile_template(pattern, repl).
+func (p *Pattern) compileTemplate(repl string) (t *template, err error) {
+	defer catchError(&err)
+	return p.parseTemplate(repl), nil
+}
+
+func (p *Pattern) parseTemplate(source string) *template {
+	s := newTokenizer(source)
+	t := &template{}
+	var literal strings.Builder
+	addgroup := func(index, pos int) {
+		if index > p.groups {
+			panic(s.error(fmt.Sprintf("invalid group reference %d", index), pos))
+		}
+		t.literals = append(t.literals, literal.String())
+		literal.Reset()
+		t.groups = append(t.groups, index)
+	}
+	for {
+		this := s.get()
+		if this == "" {
+			break
+		}
+		if runeOf(this) != '\\' {
+			literal.WriteString(this)
+			continue
+		}
+		c := runeAt(this, 1)
+		switch {
+		case c == "g":
+			if !s.match("<") {
+				panic(s.error("missing <", 0))
+			}
+			name := s.getuntil(">", "group name")
+			var index int
+			if !isASCIIDecimal(name) {
+				s.checkgroupname(name, 1)
+				g, ok := p.groupMap[name]
+				if !ok {
+					panic(&PyError{Class: "IndexError", Msg: "unknown group name " + pyuni.ReprString(name)})
+				}
+				index = g
+			} else {
+				v, err := strconv.ParseUint(name, 10, 64)
+				if err != nil || v >= maxGroups {
+					panic(s.error("invalid group reference "+trimZeros(name), pyuni.Len(name)+1))
+				}
+				index = int(v)
+			}
+			addgroup(index, pyuni.Len(name)+1)
+		case c == "0":
+			if isOneOf(s.next, octDigits) {
+				this += s.get()
+				if isOneOf(s.next, octDigits) {
+					this += s.get()
+				}
+			}
+			v := digitsValue(this[1:], 8)
+			literal.WriteRune(rune(v & 0xff))
+		case c != "" && strings.Contains(digits, c):
+			isoctal := false
+			if isOneOf(s.next, digits) {
+				this += s.get()
+				if strings.Contains(octDigits, c) && strings.Contains(octDigits, runeAt(this, 2)) &&
+					isOneOf(s.next, octDigits) {
+					this += s.get()
+					isoctal = true
+					v := digitsValue(this[1:], 8)
+					if v > 0o377 {
+						panic(s.error(fmt.Sprintf("octal escape value %s outside of range 0-0o377", this), pyuni.Len(this)))
+					}
+					literal.WriteRune(rune(v))
+				}
+			}
+			if !isoctal {
+				v := digitsValue(this[1:], 10)
+				addgroup(v, pyuni.Len(this)-1)
+			}
+		default:
+			if r, ok := escapes[this]; ok {
+				literal.WriteRune(r)
+			} else {
+				if strings.Contains(asciiLetters, c) {
+					panic(s.error("bad escape "+this, pyuni.Len(this)))
+				}
+				literal.WriteString(this)
+			}
+		}
+	}
+	t.literals = append(t.literals, literal.String())
+	return t
+}
+
+// trimZeros formats a decimal digit string as Python's %d of int(s) does.
+func trimZeros(s string) string {
+	s = strings.TrimLeft(s, "0")
+	if s == "" {
+		return "0"
+	}
+	return s
+}

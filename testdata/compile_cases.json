@@ -1,0 +1,1139 @@
+[
+{
+"name": "7-1",
+"src": " #if $items: $(self )\nx = 1<b>c\"x $name y\" \n${ getVar} \n#call $self.foo\n#arg a\n#block item(*args, **kw)\n#filter MaxLen ## comment\n\t#if x == 2:\n\t${c''} ## comment\n$title[$i] ## comment\nc\"x $row y'$price.strip.keys.value(  #\n\t#else\n${data, x=1, y='z'} foo#$*f.value\r\n 50% offit's\n#end if\n\t#end filter \n\t#end block\n#cache varyBy=$x\n$b.x()\n#call $wrap\n#arg a#\n\t#raw\n${self }})</b>\n#if x\n  #end raw\n#for $i in $items:\n$price.get.x($a.items[x+1].b).keysworld ## comment\netea\\b( \n #end for \n#block content\r\n\t50% offa # b\\#notdir$self.x.value.x\n$*user\\$selfend ## comment\n  #end block \n #arg c\n$!data.name\n#end call ## comment\n#end cache\n #filter MaxLen \n #block content\neteHello )50% off} <b>say \"hi\"\n#repeat $n\nworldworldsay \"hi\"$title.name[$i] ## comment\nc'x $items y\"#\nline<b>\t \n#end repeat\n#if $items: $!f.keys.strip\\#notdirit's50% off \n #end block content#\n#extends a.b.c \n\t#end filter\n#arg c\r\nworld50% off\t\r\n#end call\n",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-2",
+"src": " #set global $x *= x if y else z \n  #errorCatcher Echo\n  #while $a.b\n #set x, y *= not x ## comment\n#end while\n${f'{x:>5}'}$!price.strip.upper\n\t#for $row in $items:\r\n\t$(x in [1, 2])\n#block content ## comment\n$getVarx:y   \r\n #end block content ## comment\n#end for#\n  #filter $myFilter\n #if $items then 1 else $y\r\n  #set $y = $x + 1 ## comment\n#for $i in range(2): $!items.name.name{)say \"hi\")<b> ## comment\n#end filter\n  #if $x > 1\r\n \tworld$[row.x.upper ] \n #elif not $y\n#set global $d[\"k\"] += len(items)\r\n  #else: \n #while $user.name == \"bob\"\r\n #if not $y\r\n #if $f(1) then \"yes\" else \"no\"\n \t<b>endline</b> \n#else:\r\n #cache timer=\"5m\"\n$(row.items.strip)a # bfoo#a # bete##\n $a[x+1]{#\n#end cache\r\n #from x import *\n\t#end if  ## comment\n#include source=$src\n #end while#\n#end   if#\n#if $x\n#if $user.name == \"bob\" then \"yes\" else 0\r\n#silent ... \n#elif True\r\n#for i in $d.items():#\n\t#for $k, $v in [1, 2]\n  #def foo(*args, **kw): $data.get\r\n\t#include $path \n\t$row.name$_.keys  50% off50% off\n  #end for\n#end for\n  #filter None\r\nc\"x $items y' ## comment\n  $*a.x\\#notdir  $( getVar.name.get)\n $(f'{x:>5}')\\#notdirworldx = 1$[lambda q: q + 1]\n#end filter#\n#silent 3.5j ## comment\n#else:\n$[user.get ]#\n#set local x = [1, 2, 3]\n#include raw \"inc.txt\"#\n  #end   if#\n",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-3",
+"src": "#set local $a.b *= '%s-%d' % (a, 3)\n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"PSPStartToken",
+"[%"
+],
+[
+"useKWsDictArgForPassingTrans",
+false
+]
+]
+},
+{
+"name": "7-5",
+"src": "#cache \n\t50% offsay \"hi\"a # bit's50% off world)\r\n  #end cache\n",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-6",
+"src": "  #if $f(1) then 1 else $y",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"autoAssignDummyTransactionToSelf",
+true
+]
+]
+},
+{
+"name": "7-7",
+"src": "\u00e9t\u00e9 \t#set x.y[1] *= a[1:-1:2]\r\n)$(...)$data.value\r\n #for (a, b) in enumerate($items):\n#compiler-settings python\nbad\n#end compiler-settings#\n line50% off$price.strip.x['k'].keys)Hello \\#notdir \n#if $x and $y then \"yes\" else $y\r\n  #end for\n#def bar(*args, **kw) \n#raw \n{${x.c.b }\n#if x\n#end raw \n\t#@staticmethod \n\t#def header(a, b=[1, 2], c=$x): $[1 + 2]c'x $price y\"(foo# ## comment\n\\$yete50% offline \n #end def\r\n#filter $myFilter ## comment\n\t#for i in zip($a, $b): ## comment\n  #for $row in range(3): ## comment\n($title.b(keys=None).upper\n  #call $f \n #arg b ## comment\n$*self.items \n$!user.x.x\n #arg c \n a\\b\\#notdir</b>\n\\#notdir(\nworldworld\r\n#end call\n#end for\n#call $f 1, 2\n\t$x.strip$*7*x.b.b\n#filter None\n\\$items\r\n\t$( x.c)\n  {<b>\\#notdirworldx = 1</b>\n#end filter\n\t#end call#\n\t#def header(x, *, y=1)\n#if $f(1) then 1 else \"no\" ## comment\n #errorCatcher ListErrors\n  ) \n  it'ssay \"hi\" ## comment\n ${price, also=\"<>\"}\r\n #end def\n #end for\n\t#end filter ## comment\n",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-8",
+"src": "#extends object\n\t#for $i in range(2): 50% off ## comment\n\t$( i.keys )<b><b>tab\there<b>tab\thereworld#\n",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-9",
+"src": "#for (a, b) in enumerate($items)\n#unless x == 2 ## comment\n\tete$!i.b.keys##line\r\n\t#end unless \n#if $x and $y#\n#if $x then $x else 0#\n#include $path\n#for $i in range(2): $[ a ]#\n\t#else if $x#\n $(getVar ) \n <b>x = 1$(name.b ) \n#if $x in [1, 2]: $price.value.b(get=None , $a.keys)$row.items.get ()$items.name.x()\n#end if \r\nx = 1${y.name}$[ _.name]\n  #end for\n",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-10",
+"src": "  #filter None#\n\t$!price.keys.upperete$a.c.\n\t#end filter ## comment\n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"titleCaseClassNames",
+true
+]
+]
+},
+{
+"name": "7-11",
+"src": "${ self.keys.x }$!self.upper.c\ntab\there$items.keys\tfoo# \n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"useLegacyImportMode",
+false
+],
+[
+"outputMethodsBeforeAttributes",
+false
+],
+[
+"autoImportForExtendsDirective",
+false
+]
+]
+},
+{
+"name": "7-12",
+"src": " it's$a \n\t#if $x and $y#\n#for $i in range(2): a\\bsay \"hi\"50% off#\n  )(</b>50% offline\\#notdir\n  #elif $x in [1, 2]\n   \n  ##doc-class: cls\n  #else\n #if x == 2 then 1 else $y \n\t#def row(*args, **kw): linea\\b\tc\"x $user y'\n\t#for k, v in [1, 2]:\n#assert $x, \"msg\"\r\n\t#raw\r\nfoo#<b>\n#if x\n#end raw \n\t#end for#\n\t#end if \n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"prioritizeSearchListOverSelf",
+true
+],
+[
+"setup__str__method",
+true
+]
+]
+},
+{
+"name": "7-13",
+"src": "\t#def bar(a) ## comment\n\t{worldend\n #for $row in $d.items():\n  #if $x > 1: $data.name.x) \n#if not $y: $i.upper\n#end for\r\n  #errorCatcher BigEcho\n$(a[1:-1:2])<b>}50% off\n\t#del x#\n$betea\\bworld${2 ** 10} \n#end errorCatcher\n\t#yield $x\n  #end def\n#include $path\n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"allowWhitespaceAfterDirectiveStartToken",
+true
+],
+[
+"commentOffset",
+4
+],
+[
+"PSPStartToken",
+"[%"
+]
+]
+},
+{
+"name": "7-14",
+"src": "<b>$(self.upper.name)${getVar.strip, x=1, y='z'}\n  #@functools.lru_cache() \n  #block row(a, b=2) \n  #echo \"a\" \"b\"\n #end block\r\n  #closure row(a, b=[1, 2], c=$x)\r\n{ \n#end closure\n#repeat 3\n(lineHello {\r\na\\b$[x is None]\r\n#end repeat\n $( getVar.keys ) \n",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-15",
+"src": "#if x == 2:#\n#for $i in range(2): (ete(${self.keys, also=\"<>\"} ## comment\n$price($getVar, $y.upper)$user  ##foo#\r\n $(data.b)#\n#elif not $y ## comment\n#set x.y[1] -= $f($a)\n#if $x and $y then $x else \"no\"\n\t#if $f(1): $title.namelinea # b\n  #else:#\n #block main \n$[ self.c ]50% off\r\n\t#end block  ## comment\n #for $row in $d.items():\r\n#include raw \"inc.txt\"\r\n#set local $d[\"k\"] -= {\"k\": 1}\r\n $items.value.get[x+1]\r\n\t#end for \n #end if \n#def row(a): foo#world \\$x \n##header: hdr\r\n #for $i in range(2): $price.name.5\n #silent x is None#\n  #block respond\n\t#filter Strip\n </b>(}tab\therelineete#\n#end filter\r\n#filter MaxLen ## comment\n #echo x in [1, 2] ## comment\n$data.items.items$user.5 ## comment\n\tsay \"hi\" \n#end filter ## comment\n#stop \n#end block\n#cache\n${c\"v=$x\"}${x[::-1]}\n\tsay \"hi\"$items.b${row, also=\"<>\"}\n\t#end cache#\n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"gettextTokens",
+[
+"x"
+]
+]
+]
+},
+{
+"name": "7-16",
+"src": "#from x import *\n#for $k, $v in $d.items():\n#for (a, b) in $items\n#for $k, $v in range(3): \n\t#for k, v in $items:\r\n  it's$*self \n)world ## comment\n$!title.strip.keys$name.value($data.x($f.keys.b, upper=1).strip)$data.upper.5\r\n#end for\n#if $x > 1\nete\\#notdir\\#notdir$y.x.value()$!row.x\n}say \"hi\"}worldend \n #end   if \n tab\therex = 1x:y$data\n#end for ## comment\n  #end for ## comment\n #for (a, b) in [1, 2]: ## comment\n#for (a, b) in $d.items() ## comment\n #while $x and $y \n  ${{\"k\": 1}}x = 1##\n\t$[title ]){$getVar.strip.c[1:3]\n${...}$(\"q\\\"uote\")(###\n#end while\n  #raw: $row(-2)$self.b\n#end for\n #for $i in range(2): $*7*f\r\n</b>50% offfoo#it's$!getVar\n#end for\n $x.upper.name ## comment\n #end for\r\n #echo a[1:-1:2]\n  #cache timer=\"5m\"#\n#if $x > 1\n  $data.c$*30s*data.name.cx = 1line\n #if $f(1) ## comment\n#if $a.b: etefoo#$*30s*x ## comment\n  ${items.c, maxlen=3}$!title.c<b>#\n #while $x ## comment\n x = 1\tx:y## ## comment\n\t$f()</b>\n#end while#\n#elif not $y ## comment\n#block content\n50% off</b>x = 1worldx:y\n #end block \n#unless $user.name == \"bob\"\n\t$[2 ** 10]it'send\n$y.keys(49 , 99)\r\n\t$data()$self.name.get(15,61)${ i.b}\r\n  #end unless\n  #end if  \n\t#else:\nit'sHello  ## comment\n #end if\n#end cache \n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"mainMethodName",
+"main"
+],
+[
+"directiveStartToken",
+"%"
+]
+]
+},
+{
+"name": "7-17",
+"src": "#compiler useAutocalling = False\n #for $k, $v in zip($a, $b)\r\n #if $f(1) \n#import os.path\r\n#closure bar($a, $b=\"x\")\n  x = 1Hello a # b\t\n\t#end closure#\n#set local x += [i for i in range(3)]#\n#elif $a.b\n#if x == 2:\n\t ##()tab\there \n#import a, b \n  #unless $x and $y \n  ${[i for i in range(3)]}a\\b<b>it's$!getVar.x.x\n#end unless ## comment\n  #elif $a.b \n#if True#\n\tenda\\bHello $!row.value.c\r\nx:yeteHello #\nc\"x $items y'$price.name.x ## comment\n#else \n\t) \n\t#end if\n#if $x in [1, 2]:\r\n##)line${items, also=\"<>\"}\n${$a + $b}$('%s-%d' % (a, 3))#\n  #end if#\n#capture self.z \n $data.5${[x for x in $items]}</b>50% off</b> ## comment\n$_ [1]${c''})ete\r\n$b.items.get.##world\n#end capture \n#end if\n#if $x > 1 then \"yes\" else 0\n\t#if $f(1): c\"x $items y'50% off#\n\t#else if $x ## comment\n#call $f x=1 \n#arg a\n  #set local x = a.b.c ## comment\n  #repeat len($items)\r\n$*2d*f.c.keysworld\n$*self.upper.keys${c\"v=$x\"} \n\t#end repeat#\n  #arg c\n#echo \"q\\\"uote\"#\n  #end call\n #if True then 1 else $y#\n  #if $x and $y: ## comment\n x:y$f.b ## comment\n#set module $x = x is None\n\t#end if\n#end if  \n\t#if $x then 1 else 0#\n#if $x\n#raise#\n#elif not $y\n  #for i in $d.items()\n#for $row in zip($a, $b):\r\n$self.value.5c\"x $f y\"#\n#end for\n#def writeBody($a, $b=\"x\")\nfoo#)c'x $price y\" \nend\n $i##x = 1tab\there \n#stop\r\n  #end def\n  #end for\n  tab\there$a.get.c [1] \nline\\#notdir \n#end   if#\n\t#end for\n\t#from math import sqrt#\n#repeat $n \n #if $items: 50% offit's\r\nendendx:y \n#import os.path\n\t#end repeat\n#for $i in range(2): {Hello \\$price \n\t#call $wrap x=1 ## comment\n#arg b\n#while $user.name == \"bob\"\n#filter Strip\n #if $x in [1, 2] \n  a\\bline$getVar\t  \n  worldlinea\\b\\$f$user.value.value[$i]\r\n$(...){{\\#notdir$!items\n#else\n$user [1]\r\n$title.x()\r\n#end if \r\n#end filter#\nx = 1ete$_\n#if $f(1):\r\n#block writeBody(a, b=2) ## comment\n 50% off<b>$[a]\\#notdir\n#end block\n\\$row\n #end   if#\n#end while ## comment\n\t#arg c#\n#for $k, $v in $items \n<% $ %> ## comment\n\t#filter MaxLen\r\n  #try\nx:y#\n  #except\n\\$usersay \"hi\"\r\n#end try\n#end filter\nworld##say \"hi\"${a, maxlen=3} ## comment\n#end for\n#end call\n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"cheetahVarStartToken",
+"$$"
+]
+]
+},
+{
+"name": "7-18",
+"src": "#if $user.name == \"bob\": foo#(\r\n",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-19",
+"src": "\t#include raw \"inc.txt\"#\n $price.get.keys[-1].gettab\there a\\b ## comment",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-20",
+"src": "  #unless $a.b\n#set local x = 1e10\r\n #if $x in [1, 2]: end x:y) ## comment\n#if $x and $y \n#unless x == 2\n  #for $i in range(2): }x:y50% off$x.get.value.upperete}\n  #end unless\n#end   if#\n#end unless \n$getVar.get$!x\n#for (a, b) in zip($a, $b) ## comment\nfoo#\n\t#for $i in range(2): $price.keysc\"x $title y'$x\n#unless $x and $y\n${name, also=\"<>\"}worldtab\therelinefoo#world ## comment\n#end unless\r\n#end for\r\n a\\b50% off{\\$a\n #for k, v in $d.items() ## comment\n  #if $x in [1, 2]: tab\theretab\there\r\n#unless $a.b\n#if $user.name == \"bob\": $[x if y else z]#\n#for $i in range(2): \t{end\n#if $x > 1 then 1 else 0\n#end unless\n #if $a.b: say \"hi\"#\n#end for#\n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"PSPEndToken",
+"%]"
+],
+[
+"useNameMapper",
+false
+],
+[
+"addTimestampsToCompilerOutput",
+false
+]
+]
+},
+{
+"name": "7-21",
+"src": " #raise ValueError(\"x\")\n #for $k, $v in $items:#\n#block content\n\t#closure respond(a, b=2) ## comment\ntab\there end$f.c()$self.x.upper(46)\r\n#return\n\t#end closure \n#for $i in range(2): worldx = 1<b>tab\there$(getVar ) \n#if $a.b\n a\\b $*b50% offworld\\#notdir\n#elif $x\r\n $name.value.name$[x is None]\n#end   if\n #end block \n #if $f(1) then \"yes\" else $y\n  #for $i in range(2): 50% off\\#notdir$!row.name$*x\n #end for\n#if $x\n\t#for k, v in range(3) ## comment\n  #filter WebSafe \n  #cache timer=\"5m\"\n$( a.value)$self.items['k']\n#end cache\n#end filter ## comment\n  #if $f(1):#\n#capture self.z \na # b ## comment\n   $f($title , 77).valuex = 1)\n#end capture ## comment\n#end if\n #continue \n#end for#\n#if x == 2\n\t#for $row in $d.items():\n#block content\n  $title.items.upper[-1]end  \\#notdirete  \r\n  #end block  ## comment\n #def foo(a, b=[1, 2], c=$x) \n $!f.name.upperHello linefoo#  \t#\nend$f.get()\n#end def\r\n#break\n\t#end for\r\n\t#elif $items#\n$[{1, 2}]\r\n#if $x in [1, 2]#\n#call $f x=1\n#arg b\n${data, also=\"<>\"}$getVar.keys ## comment\n #arg c ## comment\n  $*a.get#\n\t#end call\r\n #if True: \nline( ## comment\n  $( getVar)\t\r\n#elif $f(1) ## comment\n  ${x[::-1]}\n #end if#\n #else:#\n #raw: $!user.b.c$name.strip.b$!_\ntab\there)(${$a + $b}#\n#block main\r\n</b>50% offfoo#say \"hi\"\n#end block content\n #end   if\n\t#end if\n#elif $items ## comment\n #unless $x and $y\n #import math\n  tab\thereline\r\n#raw: 50% off\n  #end unless\n\\#notdir(world${items.items, also=\"<>\"}${b\"bytes\"}\r\n #end if\n#if $x in [1, 2]: \n#if x == 2 ## comment\n  50% off}foo#Hello #\n  #end if\n#closure row(*args, **kw)\n#if $x and $y:\n#errorCatcher BigEcho\n\t$*2d*x.strip.namefoo#line ## comment\n  ete\tendendx = 1foo##\n #end if \n  #end def\r\n#@functools.lru_cache() \n#def foo(self, x)#\n end${c\"\"\"a $b c\"\"\"}#\n #block main#\n</b>line</b>line \n\t#if $x in [1, 2] then \"yes\" else $y\r\n#end block  ## comment\nx = 1\r\n#end def\n\t#elif $x\n#errorCatcher BigEcho \n\tx:y)say \"hi\"say \"hi\"\n\t#unless $x in [1, 2]\n #set global x = lambda q: q + 1\n  $title.items${ price }Hello a\\b \n#end unless ## comment\n#end errorCatcher\n#for $i in range(2): $*i.strip.get\r\nx:y</b>c\"x $user y'\n#else \n  #errorCatcher BigEcho\n#if not $y: ## comment\n\tx:y\\#notdirend#\n #errorCatcher BigEcho \n $[ name.keys]\r\n  $_.get.get$b.value.name($a($a) , **_)$y.name.upper(lambda q: q + 1,56) \nlinetab\there$user.items \n  #end errorCatcher#\n#else:\r\nsay \"hi\"foo#say \"hi\"\r\nsay \"hi\"( \n#assert False \n  #end if \r\n  #cache test=$x \n<% $ %> \n #for i in $d.items() \n x:yend\n </b>foo#\n#end for#\n#set module x += x is None ## comment\n#end cache \n\t#end errorCatcher \n #filter None\r\n\t#closure respond(self, x)\n#raw \n${ data.x.get}$i.items$(self )\n#if x\n#end raw \n\t#end def \nete## \n#end filter ## comment\n ${a[1:-1:2]}a # ba\\b ## comment\n#end if #\n#set local items[0] = 1 + 2\n<%if x:%>y<%end%>\n",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-22",
+"src": "#filter None\n#if $items\n#set $y = [1, 2, 3]#\n#closure bar(*args, **kw)\n #filter MaxLen\n 50% off{\\#notdir ## comment\n\t#end filter\r\n#if x == 2 then 1 else \"no\"\r\n  #end closure\n#if True: 50% offHello 50% offx = 1Hello )\\#notdir#\n#end   if \n#closure header(x, *, y=1)\n$!titleendit's  ## comment\n  #set x.y[1] = x * 3\n#end closure\n\t#set global items[0] = '%s-%d' % (a, 3) ## comment\n#end filter\n #for (a, b) in zip($a, $b):\n\t$[ title.b.c]a # b{${y.items.strip}\n$price\n  #unless $user.name == \"bob\"\n$(\"a\" \"b\"){ \n#end unless ## comment\n\t#pass \n#end for\n  #set module x, y = {\"k\": 1}\n#if x == 2: it's${price.get, also=\"<>\"}$[{\"k\": 1}]\r\na # ba\\bend \n Hello say \"hi\"#\n",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-23",
+"src": "$x.value.get \n\t#for i in [1, 2]: \n#cache id=\"abc\" ## comment\n50% offit'sfoo#</b></b> \n#end cache\n${c''}$self.get$!b.upper.b\n#end for\n  #if True: ## comment\n#try\n#for (a, b) in $d.items(): \n$f.c..say \"hi\"}\n#raw#\n$[x[::-1]]c\"x $y y\"$a.name().x\n#if x\n  #end raw \n  #unless x == 2\n<b>foo# \n\t$[x[::-1]]\\#notdir\n  a\\b\n#end unless\n\t#end for \n#def header(a, b=2)\r\n#repeat 3\nworldetec'x $data y'\n  #end repeat\n  #for $row in range(3)\ntab\therefoo#<b>end{world)\nlinea\\b$price#\n#end for#\n\\$getVarHello {enda\\bx = 1\n#end def#\n #except Exception, e\n#for i in [1, 2]:#\n\t$i()(x:yit's50% off\r\n#continue \n#end for\n#end try ## comment\n#super ## comment\n#end if \n#errorCatcher ListErrors\n#block row(a, b=[1, 2], c=$x) \n${b.c, also=\"<>\"} \n#set module $d[\"k\"] *= a[1:-1:2] \n#stop \n\t#end block\n\t#set local $y -= \"q\\\"uote\"#\n#compiler-settings\nuseNameMapper = False\n#end compiler-settings\n#end errorCatcher\n Hello \t\\$user ## comment\n #block main#\n$!title ## comment\n#end block #\n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"useStackFrames",
+true
+],
+[
+"useKWsDictArgForPassingTrans",
+false
+]
+]
+},
+{
+"name": "7-24",
+"src": "#errorCatcher ListErrors \n\tete}##say \"hi\"}$x.b[-1].name ## comment\n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"enabledDirectives",
+[
+"if",
+"for",
+"end"
+]
+]
+]
+},
+{
+"name": "7-25",
+"src": "$data ## comment\n#set x += b\"bytes\"#\n #compiler cheetahVarStartToken = \"@\"\n\tfoo#foo# \n\t$*0.5w*a.name.get)\\#notdir)${[1, 2, 3]} ## comment\n#set $d[\"k\"] = ...\r\n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"useNameMapper",
+false
+],
+[
+"useKWsDictArgForPassingTrans",
+false
+]
+]
+},
+{
+"name": "7-26",
+"src": "#raw: $!getVar$f.b.keys#\n </b>}ete\r\n #from helpers import a as b, c ## comment\n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"commentStartToken",
+"//"
+]
+]
+},
+{
+"name": "7-27",
+"src": "#for $i in range(2): $( x.value )$items.b['k'].stripete##end#\n#if True then \"yes\" else \"no\" ## comment",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-28",
+"src": " #block row(self, x)#\n#if $items#\n #if $x and $y\n)</b>(\n#errorCatcher BigEcho\n\tit's\\#notdirendx:y\n${ user }$data.b.strip#\n#end errorCatcher\n #end if ## comment\n50% off)it'seteit's\r\n\t#set $x += [1, 2, 3]\r\n#elif not $y#\n\tit'stab\there   \n#end   if ## comment\n  \\$y}  say \"hi\"\r\n$b.b.c${_.upper.items, maxlen=3}$price.keys.get.upper\n#end block\n #if $x > 1:#\n  a\\b<b>$(...) \n</b> ## comment\n#else:\r\n $price.c.get$getVar() ## comment\n #if not $y: foo#}{  \\#notdir ## comment\n  {(\\#notdir  $[ user]#\n#end   if\n${name, maxlen=3}\r\n#while $a.b \n\t#if $x in [1, 2]: $usera # bit'sete#\n#slurp\n#end while ## comment\n  #for i in $items ## comment\n\t$(u'\\u00e9')\n#@deco \n#closure writeBody\r\n  #repeat $n\n\t#errorCatcher BigEcho\n$getVar.keys.get$data[$i]$*7*x.c.value \n ete(\n#end errorCatcher \n#end repeat\r\n#set global x.y[1] -= 0x1f\n  #end closure#\n  #break\n#end for ## comment\n$getVar.upper\n#block main\n\t#if $x > 1\n#for $i in range(2): say \"hi\"a # bsay \"hi\"\n#filter MaxLen\n\t<%if x:%>y<%end%>\n #for $i in range(2): x:ya\\b  ## comment\n#while $a.b\r\n\t$*1h*a.value.b$[i.get.value ]$y.b.c() \n\t$row.x.value.strip$iworlda\\b\r\n#end while#\n#end filter#\n#for $i in range(2): c'x $_ y\"Hello   \n #elif $x and $y#\n#super(1, 2) ## comment\n#raw\n$price.itemsHello \n#if x\n\t#end raw\n#filter MaxLen\n  #for $k, $v in [1, 2]: \n ## \n$[-x // 3]endworldx = 1 ## comment\n  #end for\n\t#for i in enumerate($items)\r\n )\n  $user.name.value$title($row.get)$*0.5w*user.name.b ## comment\n  #end for ## comment\n#set $y = 2 ** 10\n #end filter ## comment\n#else if $x\n#while $x\n#echo [i for i in range(3)]\n\t#def respond($a, $b=\"x\")\n$!items.keys.keys{{\\#notdir\\$_ ## comment\n    $title()$user.value[x+1] \n#end def#\n  #end while \nx:y\t(\n #filter WebSafe#\n\t${price.strip.value, maxlen=3}x = 1end}##</b> ## comment\n#end filter#\n  #end   if\r\n#end block content \n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"useStackFrames",
+true
+],
+[
+"includeBlockMarkers",
+true
+],
+[
+"addTimestampsToCompilerOutput",
+false
+]
+]
+},
+{
+"name": "7-29",
+"src": "#include raw \"inc.txt\"\n #while $x > 1\n#if $x > 1: x = 1</b>\t \n #if $f(1): $items.upper.items\r\n#del x\n#end while\n\t$data.name50% off50% off{$data.upper.upper()#\n\t#set $x += x * 3\n Hello \r\n",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-30",
+"src": "#raw\r\n$!row.keys.c$getVar.items.get$!items.value\n#if x\n  #end raw#\n $price.keys[1]x = 1a\\b{$i.get.keys[x+1] ## comment\n #if $f(1): ete\n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"prioritizeSearchListOverSelf",
+true
+]
+]
+},
+{
+"name": "7-31",
+"src": "#if $x > 1:\n foo#50% off$items.value${_}#\n  $f.keys.c()#\n  #elif $x and $y \n\t#for $i in enumerate($items)\r\n\t#if $x > 1: ## comment\n#call $f 1, 2\nenda\\b#\n$[price.strip.strip] \n\t#end call ## comment\n<b>etetab\therea # ba\\bHello  \n\t#end   if\n#end for\n#if $user.name == \"bob\"\n$(y)\n #else if $x\n\tit's{x = 1$row50% offx = 1#\n#import a, b\r\n#unless $a.b#\n\t#if $x: ${data.items.keys}x:yfoo#\t$(not x)\n#silent $f(1)\n\t#if $f(1):#\nx:ylinesay \"hi\"##worldlineHello  \n  #end if  ## comment\n#end unless \n\t#end   if\n#if $x > 1 \n#call $f#\n#echo x * 3 \n\t#end call#\n #end if #\n#else:\n c'x $data y' \n#set module $y += {\"k\": 1}\n ##\\#notdir50% off#\n#end   if\n${ user } \n ${c\"v=$x\"}$!i.items.strip ## comment",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-32",
+"src": "#call $self.foo x=1\n  \n  $row.get\\$a\nc\"x $row y'x:y  \n#end call \n\t<% $ %>\n  #if $x > 1: $[ self ] ## comment\n",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-33",
+"src": "#for $i in range(2): $f.get ## comment\n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"EOLSlurpToken",
+"!!"
+]
+]
+},
+{
+"name": "7-35",
+"src": "  #if $x in [1, 2]: Hello \t x:y</b>\n #while True \n$data.keys.keys.items$b$!b ## comment\n#end while\n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"titleCaseClassNames",
+true
+]
+]
+},
+{
+"name": "7-36",
+"src": " $(i.strip.b )$!name\r\n\t#* multi\nline *# ## comment\n\t#include raw \"inc.txt\"#\n\t$*name.strip\r\n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"autoImportForExtendsDirective",
+false
+],
+[
+"commentStartToken",
+"//"
+],
+[
+"includeBlockMarkers",
+true
+]
+]
+},
+{
+"name": "7-37",
+"src": "##doc: method doc#\n worlda # b<b>$_[1:3]$(not x) \n  #if True: $title${\"q\\\"uote\"} \n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"enabledDirectives",
+[
+"if",
+"for",
+"end"
+]
+]
+]
+},
+{
+"name": "7-38",
+"src": " #encoding utf-8\r\n(\tete\t\n#for $i in enumerate($items):\nfoo#\t\r\n#if $f(1)\nfoo#it'sfoo#${name.strip.value, x=1, y='z'})</b>ete#\n#end   if ## comment\n#if $x in [1, 2] then $x else $y\n#end for\n#if not $y#\n#block respond(x, *, y=1)\n\t#include source=$src#\n #set x, y = not x \n\t#end block\n#else if $x\n#block main\n#if not $y then $x else \"no\"\n#if $x in [1, 2] then $x else $y\n #end block #\n #if True then $x else \"no\"\n#errorCatcher BigEcho#\n\t#silent x is None\nendfoo#Hello $b.x.upper[x+1]#\n\t#block content\n\t#set x.y[1] += ...\r\n\t${c''}$row.${row.name.items, maxlen=3} \n\t#end block content\r\n#end errorCatcher\r\n#end if \n##end##$[ getVar.get.c]\n#for $i in [1, 2] ## comment\n  #set global x = lambda q: q + 1\n  #set module $x = not x#\n  #from helpers import a as b, c \n\t#end for\r\n#for $row in zip($a, $b)\r\n#closure respond()\n#set $a.b += ...#\n#end closure ## comment\n#end for ## comment\n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"useLegacyImportMode",
+false
+],
+[
+"includeBlockMarkers",
+true
+]
+]
+},
+{
+"name": "7-39",
+"src": "#def item(a, b=2): ${1 + 2}\n#if $x in [1, 2]:\n  x = 1\\#notdir\\#notdirx:y\\#notdirfoo#\n  $row.keys()$*i##\n #elif $x ## comment\n\t#if $x in [1, 2]\n#if $items\r\n#block main ## comment\nsay \"hi\"it'sworld\n  #end block content\n  #set $x += '%s-%d' % (a, 3)\n\t#else\n  #if $x then $x else 0\r\n\t#set global $x = 3.5j\n\tx = 1<b>\n #end if\n#if $items then 1 else \"no\"\r\n#else#\n#@staticmethod \n#def item(a, b=2)#\n  #if x == 2 then $x else $y\r\n#if $x:\r\n <b>\nHello 50% offx:y\r\nc'x $f y'tab\there\tit's\n#elif $x in [1, 2]\n  endtab\therefoo#${data.strip, also=\"<>\"}\r\n${[x for x in $items]}$!title$!name.strip.x\n$!i.x ## comment\n#else if $x\n$*i.strip(  </b>\\#notdir#\n\t$i.c$!f.b.items}world\t\n${title.value, maxlen=3}\n#end if\n\t#attr $title = \"T\"#\n#end def\n  #end if\r\n#else:\r\n#errorCatcher BigEcho ## comment\n#repeat 3\r\n#compiler-settings\nuseAutocalling = 0\n#end compiler-settings ## comment\n  #try\n enda\\b(\n\t#except Exception, e\n$row.b \n#end try#\n  #if $x in [1, 2]:\r\n $*getVar.upperworldsay \"hi\"$*1h*self.get.get\n\t$*pricec\"x $data y\" ## comment\n  #elif $x and $y\n</b>$self.name()\n$(a[1:-1:2])$items.upper$b.value.value[x+1]\n\t#else: ## comment\n\tenda # b\t\n$!_.xit's$_()\r\n#end   if\n  #end repeat#\n  {\n#end errorCatcher \n\t#repeat 3 ## comment\n$!x#\n#end repeat \n  #end if\n\t$*7*a.name.name\r\n\t$!self.keys$[x[::-1]] ## comment\n#set x.y[1] -= u'\\u00e9' \n#raw: $[data.upper.value]end50% off##\n #set local $a.b -= 1e10 ## comment\n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"PSPStartToken",
+"[%"
+]
+]
+},
+{
+"name": "7-40",
+"src": " #for i in zip($a, $b)\r\n  #for (a, b) in $d.items():\n<%= x %> \n#if $x > 1:#\n#if $x\n  ${len(items)}$data.get.name.strip$*2d*row\r\n${[x for x in $items]}$*price.c.upper(tab\there ## comment\n#elif True\r\n  $y[x+1].items$y.name.b\n#else\nHello )\n$!data${c\"v=$x\"} ## comment\n$!self.x.name$!data.items$title.name [1]\n #end   if\r\n  #else:\n#compiler commentOffset = 3\r\n#end   if#\n  $price.x.valueHello \tsay \"hi\"#\n #pass \n\t#end for ## comment\n #capture $y\n#repeat 3\r\n #for i in $d.items():\n $!a.c.strip#\n#end for\r\n  #for k, v in [1, 2]:\r\n\t${x, x=1, y='z'}Hello   Hello $!title.get.strip#\n\\$items ## comment\n$price.5</b> \n#end for\n#if $x > 1 then $x else \"no\"#\n\t#end repeat\r\n$getVar.uppera # b ${ f.name}\n  #end capture\n\t#if $x in [1, 2]:\n #attr y = $z \n  ete\r\n #else if $x\n #filter WebSafe \n  #while $x in [1, 2]\n\\#notdir\t##$price.x\n  \\#notdirHello #\n\t#end while \n##$i.bend ## comment\n  #end filter\n#import math\n#raw\n$items.b [1]\n#if x\n  #end raw \n  #end if\r\n #end for \n #filter WebSafe ## comment\n#for k, v in enumerate($items):\ntext #* inline *# more\r\n  #pass\n#end for#\n  #end filter#\n #silent \"a\" \"b\" ## comment\n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"outputRowColComments",
+false
+]
+]
+},
+{
+"name": "7-41",
+"src": "  etetab\thereline\n  #cache \n #if $x:#\n $title.strip.name$price.get[0]\n#set x += [1, 2, 3]\r\n#raw ## comment\n</b>\\#notdir{\n#if x\n#end raw \n\t#elif $f(1)\n lineworlda\\b<b>  x = 1ete\n#if $a.b:\n#for i in range(3)\n$user.strip$b.value[$i] \n 50% off50% off </b>worldit's ## comment\n#end for\n\t#call $wrap 1, 2 \n\t<b>tab\thereete${$a + $b} ## comment\n#end call\r\n  #block main ## comment\n\\#notdira # bx:yfoo# ## comment\n$row[$i]\n#end block \n  #elif $x\n\t$y.strip.get(51) \n  #if $f(1): ${ name }{it'stab\there$self.keys.keys\n #filter MaxLen#\n$*30s*f.items${data }line\n $row.value.get($title.items , 11).nameete\r\n#end filter\n\t#end   if\n  $*2d*x.value\r\n#else if $x\n#repeat 3 ## comment\nx = 1{ tab\there world\nc\"x $x y\"$[1e10]${c\"v=$x\"}\n\t)50% offfoo#\n\t#end repeat ## comment\n  #block content \n\tHello $( _.c.items )Hello \n#end block \na # b$[ f]\tx = 1 ## comment\n\t#end if \n  #def foo(a, b=[1, 2], c=$x)\n#for k, v in zip($a, $b)#\n<b>a\\bete \n#end for\n#extends mod.Base\n#include raw source=\"x $y\"#\n #end def ## comment\n #end cache\r\n\t#for $i in range(2): tab\there foo#say \"hi\"( \ntab\there ){\n\t#raw\na # b$!x.x$title.name\n#if x\n#end raw\n#while $f(1)\n #if $x > 1\n  #def foo(a, b=2)\n</b><b>##say \"hi\"\tHello  ## comment\n #raw\n${user.strip.items}\n#if x\n#end raw ## comment\n#end def\n#elif $x and $y \n#unless True ## comment\n #echo 1e10\r\n {line\r\n\t#for $i in range(2): end50% off50% off\n#end unless\r\n\t#end if \n #unless $x and $y\n$i.strip.items ## comment\n#end unless\n#if $x and $y\n\t#try\n <% for i in range(2): %>i<% end %> ## comment\n  #capture $y\n$!user\n #end capture \n#if $x > 1 then $x else \"no\" \n#except ValueError\r\n\tit's){$y.strip[1]\n Hello $price.c$f(95).value\n#assert False#\n  #end try\n#end if  \n#end while\r\n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"gobbleWhitespaceAroundMultiLineComments",
+false
+],
+[
+"useKWsDictArgForPassingTrans",
+false
+],
+[
+"outputRowColComments",
+false
+]
+]
+},
+{
+"name": "7-42",
+"src": "  $self[x+1]c\"x $user y' ",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-43",
+"src": " #from helpers import a as b, c\n #filter WebSafe\r\n#block main \n$row.b line\n\t#end block content\n#end filter\n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"allowWhitespaceAfterDirectiveStartToken",
+true
+]
+]
+},
+{
+"name": "7-45",
+"src": "\t#if not $y ## comment\n#if $x in [1, 2] then 1 else $y\n#while $f(1) ## comment\n#if $user.name == \"bob\": \n\t#set local x *= 2 ** 10\n\t#if $x:\r\n ${i, also=\"<>\"}  tab\there\n  $*data \n#else if $x\n\tline${ getVar.get}\\#notdir</b>ete \n\t$_.get.bworld$(x * 3) ## comment\n#end   if#\n#import a, b \n  #elif x == 2\r\n#unless $x\r\n{etex = 1  tab\thereendendsay \"hi\"\r\n #end unless\n#set x, y = 'abc'\n#if $x > 1: $data.name.keys\\#notdirworld$*data\n #end if #\n#end while \n#set $d[\"k\"] *= (1, 2) ## comment\n#else#\n\t#set $y += x if y else z\r\n#try\n  enda\\b  $!self.strip.get ## comment\n <% x = 1 %>\n #for $k, $v in $d.items(): ## comment\n#if $x in [1, 2]:#\n##say \"hi\"Hello \r\nend ##$!y.c.c \n#else\nsay \"hi\" ## comment\n\t#end if \n#end for\n#except Exception, e ## comment\n foo#end\ntab\there</b>\n #end try\nx:yx:yx = 1$*price.keys.upper\n#end if\r\n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"prioritizeSearchListOverSelf",
+true
+],
+[
+"gettextTokens",
+[]
+],
+[
+"gobbleWhitespaceAroundMultiLineComments",
+false
+]
+]
+},
+{
+"name": "7-46",
+"src": " #set local x, y += len(items)\n  #try\nx = 1\\#notdir###\n{end\n#repeat 3\n\t#assert $x, \"msg\" ## comment\n#attr y = $z\r\n#end repeat \n #except\r\n#attr $title = \"T\" ## comment\n#filter None\n#if $x and $y: \n\t#@deco\n\t#def row\n\t##end(say \"hi\"\n$price.get(43, $a.name.x)$!getVar\r\n  x = 1tab\therefoo#ete</b>tab\therex = 1</b> ## comment\n #end closure ## comment\n#silent (1, 2)#\n #if x == 2: ## comment\n\\#notdir##(x = 1\n #elif True\n{enda\\b\r\n({it's<b>foo#a # b\n#else:\n)\\#notdir</b>#\n ${row, maxlen=3}$!getVar.items.b${row.b.name, maxlen=3}\n{eteete${items.upper.value, maxlen=3}\r\n#end if\n #elif $items\n$*5m*user.value.value\r\n  $!_.xa\\b \n#if $x: ## comment\n\t${getVar.b}\n  ete\r\na # b\\#notdir}\r\n  #end   if\n  #end if \n#set x, y *= r\"\\d+\"\n#end filter\n#errorCatcher ListErrors\r\n #block item()\n#from math import sqrt \n  #raw\n\\#notdirHello it's$(0x1f)\n#if x\n#end raw#\n  ##doc-class: cls#\n#end block\n\t#end errorCatcher#\n #finally\n #set $y -= [i for i in range(3)]\n#end try\n#call $wrap\n\t#arg a\n  #raw ## comment\n)a\\bHello ${self.name.value, x=1, y='z'}$b.upper\n#if x\n#end raw ## comment\n#echo x is None#\n#arg c\n\tHello </b>a\\b50% off \n #capture x\r\n\t#raw#\n$y.x..a\\b\n#if x\n#end raw\n\t#filter None\n\t#for $row in enumerate($items):\n $a $!b.items\r\n$[x in [1, 2]]$i.name.name\n\t#pass \n#end for\n#if $items\r\n$_[x+1]\n  a # bx:y){x:yline ## comment\n#end if \r\n  #end filter\n  #capture self.z\r\n #set global $a.b *= [i for i in range(3)]\n#def respond(x, *, y=1): <b>foo#{## \n#* multi\nline *##\n#end capture\n  #end capture\n#end call\n$self\n#cache varyBy=$x \n #for i in $items:\r\n#set $y += a[1:-1:2]#\n#pass \n#end for\n #if $items: $_.items.name\n$getVar.value\\$_world \n  #end cache\n\t${c''}end${self, x=1, y='z'} \n#call $wrap x=1\n\t#arg b \n #if $x and $y then $x else \"no\"\n  #arg c\n #raw\r\nc'x $user y'a\\b\\#notdir\n#if x\n#end raw\n#end call\r\n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"includeBlockMarkers",
+true
+],
+[
+"commentStartToken",
+"//"
+]
+]
+},
+{
+"name": "7-48",
+"src": "\t#filter None\n#def writeBody()\n  #set items[0] *= a.b.c\n #end def\n #if $items#\n$y.upper.items$i.get.strip#\n  #silent x in [1, 2]\n #else if $x ## comment\n\t#if $f(1)\r\n\t#echo 2 ** 10#\n$({1, 2})\n#end if ## comment\n\t$i.x.items['k']it's}$[ items.c.value ]\n #end   if \n #raw: ${c\"\"\"a $b c\"\"\"}\n\t#end filter ## comment",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"gobbleWhitespaceAroundMultiLineComments",
+false
+]
+]
+},
+{
+"name": "7-50",
+"src": " $*rowit'sHello ete$!items ## comment\n#indent ++ ## comment",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-51",
+"src": "#if $f(1):\r\n #if $x then 1 else 0\n#include \"inc.tmpl\"\r\n  #else ## comment\n #set local x, y -= '%s-%d' % (a, 3) \n#end if#\n",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-52",
+"src": "#unless $f(1)\r\n#block main\r\n #call $wrap 1, 2 \n\t#arg a \n  #unless $user.name == \"bob\"\r\n  c'x $row y\"$i.keys.x$[x.upper.keys]#\n\t${c\"\"\"a $b c\"\"\"}tab\there{\\#notdir$b\n #end unless\n#i18n\nmsg\n#end i18n ## comment\n#arg c \n  $y.upper.name\r\n  $( self.c.x )$('abc')${c''}\n#end call\n\t#for $i in $d.items():\r\n\t#for $i in range(3): \n$name.strip.upperx = 1$getVar.c.strip\nHello eteworld$!data.upper\n  it'sfoo#   a # b \n\t#end for#\n\t#end for ## comment\n foo#ete\n#end block content#\n#for $i in range(2): \\#notdirx = 1<b>linex = 1\n #silent -x // 3\n#end unless\n#set module $d[\"k\"] += len(items) ## comment\n${x, x=1, y='z'} ## comment\n #for $i in range(2): $user().get\n$(2 ** 10)$data.gettab\there\n#@staticmethod\r\n#def header($a, $b=\"x\"): ##a # bit's<b>c\"x $y y\"\r\n",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-53",
+"src": "#set global $x += x if y else z\n50% off## ## comment\n\t#errorCatcher ListErrors\n#block main#\n${name.x.upper, maxlen=3}\n#while $x\n$_.strip.keysc\"x $name y\"\n#if not $y:\n$row.x.value${c\"v=$x\"}#\n$[lambda q: q + 1]  \tline ## comment\nline$row.upper()##\n\t#else:#\n\t\\$_\n    }x:ytab\thereit's\n  #end   if\n #end while ## comment\n#end block \r\n\t#echo {1, 2}\n  #if $x and $y then 1 else \"no\" \n\t#attr y = $z#\n#import a, b\r\n#block main\n  ${$a + $b}ete\n#end block content\r\n",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-54",
+"src": "\u00e9t\u00e9  #if $x:\n#try\n\t#def row(x, *, y=1): \\$getVar  ))\n  ##author@ Tom ## comment\n#except Exception, e\n#cache varyBy=$x\r\n\t#def item(a) \n $(x if y else z) <b>  \n50% off\\$y#\n world\tsay \"hi\"Hello say \"hi\"#\n#end def ## comment\n  #if $items: ## comment\na # b$!b\n\\$f\n$title.strip<b>${c''}\n#elif $a.b\n Hello \tx:y$y.xHello \r\nx:ya # blinea # bit's\n#else:#\n</b> ## comment\n  #end if  ## comment\n\t#end cache\n#def row(*args, **kw): $!items.name.upper\t\tsay \"hi\"a\\bline\n  #finally\n #for $k, $v in $d.items()\r\n#if True:\n$([1, 2, 3])<b>say \"hi\"line}foo#\r\n #elif $x in [1, 2]\n${[i for i in range(3)]}\n  $price(a # b\r\n}tab\there<b>say \"hi\"world\r\n  #end if\n #end for\n\t}}\\$i ## comment\n\t#end try \n\t#set x, y += ...\n#call $self.foo#\n #if $x > 1 \n  #for $k, $v in range(3)\n $f.name..$items.keys()(\n#end for\n#set x.y[1] -= {\"k\": 1}\r\n  #end if\r\n#for i in $d.items()#\n $x.strip$[not x] ## comment\n\tx:y</b>\\#notdirc\"x $items y'\n#while $items\n  \\$name ## comment\n{(Hello  ## comment\n${$a + $b} ## comment\n #end while#\n\t#end for ## comment\n#while $x > 1\n$*1h*x50% off\n#end while \n #end call\n #end if #\n\t#if $x: \n#i18n\nmsg\n#end i18n\r\n  #call $wrap\n  #arg b \n  #i18n: hello $x\n\t#while not $y ## comment\n x = 1<b>\n#errorCatcher ListErrors \nHello world }#\n#end while\r\n#if not $y: ## comment\n#if $x in [1, 2]: tab\there  $title.x.items(85)\n #raw: $name.strip$data.x[$i]#\n#call $self.foo 1, 2#\n #arg b ## comment\n}\n#arg c ## comment\n ${0x1f}c\"x $user y'world ## comment\n#end call\n#end   if#\n#arg c \n  #repeat len($items) \n \t\n #closure respond(a) \n\\$f ## comment\n  #end closure\n #end repeat\r\n#end call\n  #end if  \n\t#capture self.z \n#while $x \n\tlinesay \"hi\"  \n\t$price.b.items.get$*b ## comment\n  a\\b\n  #end while ## comment\n #end capture#\n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"includeRawExprInFilterArgs",
+false
+],
+[
+"autoImportForExtendsDirective",
+false
+],
+[
+"outputMethodsBeforeAttributes",
+false
+]
+]
+},
+{
+"name": "7-55",
+"src": "#if True:\n\t$*5m*row.namea\\bend</b>{50% off\n#set local $x *= $f($a)\n #if True\n  #raw\nit's\\#notdirsay \"hi\"<b>(\n#if x\n#end raw\n#elif x == 2#\n  #@staticmethod \n  #def bar(x, *, y=1)\n#def bar(a): $!row.items\n\t#filter MaxLen \nHello \t$a.strip.c()foo#say \"hi\"it's ## comment\n${[x for x in $items]}$({\"k\": 1})x:y\t\n  #end filter#\n#end def#\n$name.c.b\n#else if $x\r\n#set $y = a[1:-1:2]#\n  #raw\n$!a.strip.name$( x )Hello worldx = 1\n#if x\n\t#end raw \n\t#for $i in range(2): a\\b$i(37)$('abc')\n#end   if \n #elif True\n#assert $x, \"msg\" \n#for $i in zip($a, $b)\n<b>a # bit'sete   ## comment\n #end for#\n#include source=$src \n\t#else:\r\n  #block main\n (world##$b.b\r\n #for $i in range(2): etea\\bx:ylinetab\there##\n  #end block \n#end   if ## comment\n#for i in $d.items():\n#import os.path \n#for k, v in zip($a, $b): ## comment\n\t#unless x == 2\n#block item(*args, **kw)\r\n$_.upper.x\n#end block ## comment\n#end unless#\n#end for\n#end for \n#echo u'\\u00e9'\n\t##(it's$self.strip.keys.get${$a + $b}\n\t$row.name.items ## comment\n  #for $i in [1, 2]: \n  \\#notdirfoo#x:y\n\t#errorCatcher ListErrors#\n#while $x > 1\r\n  #if $items:\n  }end\\#notdira\\b#\n  a\\ba # bete$!name.upper.keys\n$*30s*y ## comment\n#elif $x in [1, 2]\nfoo#a\\b#\n  it's</b>x:y\n#end if \n #while x == 2\n$( getVar)it's(50% off  50% off\n a\\b##ete${'%s-%d' % (a, 3)}${row, also=\"<>\"}#\n#end while\n#repeat len($items)\n\t</b>lineit'sit's<b>}$f.keys.strip [1]\r\n #end repeat ## comment\n  #end while\n#def row($a, $b=\"x\")\n#for k, v in range(3): \n$a\r\n  $getVar.uppera\\bend($price['k']\n\t#end for#\nworld\n#return $x\n #end def \n#for $i in $d.items():\n ##doc: method doc\n #block main\n #if $x in [1, 2] ## comment\n  $data.c$getVar.b(83 , 72)lineend \n  #else:\n    x = 1(50% offworld ## comment\n\t#end if\n\t#unless $x in [1, 2]\n$y.b..$(row )c\"x $price y\"#\n $name.value['k']\n\t#end unless\r\n\t#for (a, b) in range(3):\nsay \"hi\"\n  $row.value.keys()x:y   \n  #end for#\n  #end block \r\n#if x == 2\n\t#if $x and $y: ## comment\n x = 1lineete)\r\n\t#elif $x\n\t50% offsay \"hi\"{$items.c ## comment\n  $f[-1]x:y\t\r\n\t$f($i.strip.c)worldx:y\r\n#else\n tab\therea\\b$*user.b.upper$self.b ## comment\n${[x for x in $items]}\n#end   if\n ${$a + $b} \n#if $user.name == \"bob\": it's(a\\bworldx:y##x = 1\r\n#elif $x in [1, 2] ## comment\n  #while $x#\n$('abc')\n ${ data}\n  <b>x = 1#\n #end while ## comment\n  #echo x is None#\n\t#else:\n#for $i in range(2): {}$_#\n  ${items.items, maxlen=3}Hello tab\there<b>it's\r\n#end if#\n\t#end for\n  #end for\n$_()$*self.strip.keys##endx:y\n",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-56",
+"src": "#import a, b#\n#if $f(1)\r\n #@functools.lru_cache()#\n #block respond\n\t#set $x *= $x + 1 \n#set $a.b *= 'abc'\n #while not $y\n#if $x and $y then $x else \"no\"#\n#for i in $d.items():\r\n$b\n #end for ## comment\n$(x[::-1])${c''}#\n#end while \n\t#end block ## comment\n  \n#for $i in $items \n #set x.y[1] = b\"bytes\"\r\n  $user[x+1]${self, maxlen=3}##}\n #def foo(): <b> \n#end for\n#end if\r\n#def bar(a) \n $!a.name$price(keys=None,*i).value$!f.items\n$y(46, get=1)\n\t#end def\r\n#import math\nsay \"hi\"${ row.b.get}$[ b.name ]\n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"useKWsDictArgForPassingTrans",
+false
+]
+]
+},
+{
+"name": "7-57",
+"src": "Hello $!name ## comment\n#if $items:\n#raw: Hello ${c\"v=$x\"}\nx = 1Hello   50% off)tab\thereit'sline( ## comment\n#else:#\n#filter WebSafe\r\n #@deco\n #def header(a, b=2)\n ${c\"v=$x\"} \n#@functools.lru_cache() \n#def writeBody(a, b=2)\n\t\\$f$x.name.upper($b.b[-1], *b)\n\t</b>\r\n#yield $x\n #end closure ## comment\n#for $row in enumerate($items)\n \\#notdir#\n  $( b)#\n#end for\n#end def\r\n#filter Strip\r\n #raw\n$data($getVar.upper, **row)}  {\n#if x\n#end raw\r\n $!price$!y.keys\n#end filter\r\n$[i ]$i.upper.x[1:3]ete}{\r\n #end filter ## comment\n#for $i in zip($a, $b) \n#import os.path\n\t#raw\n$*1h*f\n#if x\n\t#end raw\n#end for\n#end if#\n#set $d[\"k\"] += x * 3 ## comment\n#@functools.lru_cache() \n#def foo(self, x): </b>say \"hi\"endete$items() ## comment\nHello ete$i\n\t#for $i in range(2): $rowworld#\n  #if $a.b: \n  #for $i in range(2): <b>c'x $f y'\n#call $wrap 1, 2 ## comment\n\t#call $wrap x=1 ## comment\n#arg b\n#call $wrap 1, 2 \n  #arg a#\n$*30s*self.name.stripfoo#Hello x = 1$[0x1f]#\n  foo#eteline\r\n#arg c \n  {line{\r\n}it'sworld{foo#\\#notdir \n\t#end call\r\nete $self.name.items.b \n#if $items:\n a # b ## comment\n#else:\r\n\t$_x:yendsay \"hi\"end\n\t$data.upperworld \n  #end   if ## comment\n #arg c\n  #from helpers import a as b, c\r\n#end call\n#end call#\n#elif $x > 1\n#filter WebSafe \n#cache test=$x\n#def bar()\n\\#notdir} \n  }{\t$*data\n#end def ## comment\n\t#if x == 2:#\n{a\\b{x:y${c\"\"\"a $b c\"\"\"} \n\t{\n  50% off${b\"bytes\"}a # b\n  #else ## comment\n$items.value.namea # bendtab\there\tx:y\n#end   if\n#raw \nc'x $user y\"$x\n#if x\n#end raw \n#end cache ## comment\n#end filter \n #end if#\n",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-58",
+"src": "  x:y{##</b>\n #raw: 50% offit's((Hello say \"hi\" \n",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-60",
+"src": "  #block writeBody($a, $b=\"x\")\nend$row().items \n#if True then \"yes\" else $y\n#if $a.b:\n  #include raw source=\"x $y\"\n$user.upper(22).items \n#else#\n  #call $f 1, 2\n#arg b \n\t  $data.items\n  #if not $y then 1 else \"no\"\n#if $x > 1:\r\na\\b<b>foo#$[x in [1, 2]]\n #elif $items\n ( ## comment\n#else:\n##it'sworld$name.b##<b>} ## comment\n$self.keys.value${data.strip, x=1, y='z'}$getVar [1]#\n\t#end   if\n #arg c\n#@functools.lru_cache() \n#def row(a) \n\t$*title.value.name\n ${[x for x in $items]}$(a)\n#end def#\n#call $self.foo\n$!f$items.name.strip ## comment\n  #end call#\n#set module $x -= lambda q: q + 1\n\t#end call\n#end if ## comment\n#end block \n #if $f(1):\n #call $wrap ## comment\n#if x == 2\n\t#for i in enumerate($items): \nit's</b>${price.strip.c, maxlen=3} \n )say \"hi\" {foo#\n  c\"x $title y'x:y\n#end for \n\t#if $items: ## comment\n  it'sx:yx:y$b.upper.value[0]c\"x $_ y\"\n ##\ntab\there\t\n\t#elif $x in [1, 2]\n50% off$items.strip.keys\r\n##x = 1end$[u'\\u00e9']eteit'sa # b\n#else:\n\tx:y(50% off\\$name50% offline<b> \n\t$user.keys.get$user\r\nx:y50% offend${row.strip.strip, x=1, y='z'}#\n  #end if\n\t#elif $x in [1, 2] ## comment\n#while True#\n  $( items.x )$row.get$data.name(-2, *a)\n  $[items.c ]$[x.keys]a\\b\n\tx = 1it'sHello it's#\n\t#end while\nx:y$b.get.name<b>\r\n\t#repeat 3\n$row.strip($data)\n $(...)$*0.5w*b.get.ba # ba\\b \n#end repeat \n  #else\n\t${self.get.name, x=1, y='z'}#\n#end   if#\n  #end call\n\\#notdirsay \"hi\"it'stab\thereworlda\\b\n<% a = 1\nb = 2 %>#\n  #elif $x > 1#\n\t#silent \"q\\\"uote\"\n #def respond(a): ##)\n#end if  \n  #errorCatcher ListErrors#\n\t#while $x > 1 ## comment\n\tHello <b>line{linetab\thereend \n  #block main\n#echo not x\r\n#for $row in enumerate($items) \n     50% offHello \n end\t{x = 1worldx = 1)\n  #end for\n  #set x, y = lambda q: q + 1 ## comment\n\t#end block  ## comment\n  $title.c.b$[0x1f]${ y }#\n#end while\n#unless $x and $y\n\t#block content\n  #@functools.lru_cache() ## comment\n  #block writeBody($a, $b=\"x\") \n $self\n$price.strip['k']#\n#end block\n#end block \r\n\t#end unless#\nfoo#}$iit's\\#notdir{#\n  $!xa # b}$f.c.name.get ## comment\n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"includeBlockMarkers",
+true
+]
+]
+},
+{
+"name": "7-61",
+"src": "\t#def foo(a, b=[1, 2], c=$x)#\n#call $f x=1#\n  #arg b ## comment\n #include $path\n  #if $x > 1 then \"yes\" else $y\n\t#arg c\n\t#while $x > 1 ## comment\n  #if $a.b\nit'sline ## comment\n${x.keys.keys }$*self.keys.keys#\n\\#notdir  ## comment\n  #end if \n  #block main\r\n ${name, maxlen=3} ## comment\n#end block \n#if not $y: <b>Hello tab\there{eteete ## comment\n#end while\r\n  #set module x.y[1] = lambda q: q + 1\n#end call#\n\t#end closure\n it's\n  Hello foo#$data.keys ",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"directiveEndToken",
+";"
+]
+]
+},
+{
+"name": "7-62",
+"src": "#if $x in [1, 2]: Hello   a # b\r\n\t#if $x in [1, 2]: foo#(endline#\n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"disabledDirectives",
+[
+"psp",
+"echo"
+]
+],
+[
+"alwaysFilterNone",
+false
+]
+]
+},
+{
+"name": "7-63",
+"src": "#for i in range(3)\n#for $k, $v in zip($a, $b)\n ##doc-class: cls\n#continue\n#end for\r\n#errorCatcher ListErrors\n\ta # b${name, maxlen=3}$!self.x\n #end errorCatcher ## comment\n  #silent $f(1)\n#end for\n\tete)$_.a # b \n\t it's)${ b } ## comment\n#repeat len($items) ## comment\n  #for $row in $d.items()\n #filter Strip\n${row.c.upper, x=1, y='z'}(tab\there  $a.items.upper[1]\n$a.name$!price.items\t50% offit's\n#echo {1, 2} ## comment\n\t#end filter\r\n#include raw source=\"x $y\"\n\t#end for ## comment\n#end repeat#\n\t#unless $x and $y\r\n#raw#\n##foo#\n#if x\n\t#end raw\n#end unless ## comment\n#if $user.name == \"bob\" \n\t#if $x#\na\\b$self.keys ## comment\n#else if $x ## comment\n#if $f(1):\n\t${getVar.upper, x=1, y='z'}${c''}line50% off\\#notdir\n#filter None#\n$price.get.5\n  #end filter\n#elif $x in [1, 2]\r\n$title.b.name\n #else:#\nit's\ta # b ## comment\n#for i in zip($a, $b):\n\ta # b<b>world{ \r\n$*i.items \n#end for ## comment\n#if not $y: \\$_ \n #end if #\n#end   if#\n\t#block content \n\t#repeat len($items)\n  #set $d[\"k\"] -= [1, 2, 3]\n\t#end repeat \n#end block #\n #raw\n$row$(a.b.c)\n#if x\n#end raw#\n #end if\n\t#repeat $n\n#raise\n#call $wrap x=1\n#arg a\n  #errorCatcher ListErrors\n }${data.get}\n\t$[b\"bytes\"]it's50% off\n#errorCatcher BigEcho \n#set items[0] = 'abc'\n#include \"inc.tmpl\" ## comment\n#block foo(x, *, y=1)\n$a.b.b [1]\n$title\n\t#end block \n\t#end errorCatcher \nworld x = 1end\n#arg c#\nline\\$row$title.upper.items\n#end call\n  #* a #* nested *# b *# ## comment\n#end repeat\n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"autoImportForExtendsDirective",
+false
+],
+[
+"disabledDirectives",
+[
+"set"
+]
+],
+[
+"enabledDirectives",
+[
+"if",
+"for",
+"end"
+]
+]
+]
+},
+{
+"name": "7-64",
+"src": "#while $f(1) ## comment\n #raw\nsay \"hi\"worldetesay \"hi\"\ta # b##)\n#if x\n#end raw\n #end while \nfoo#)(\n\t#if $x and $y: $_end$self().get\r\n(tab\there<b>\n  #set module items[0] = a.b.c\n a # b($name.keys..a # ba # b ## comment",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-66",
+"src": "#@classmethod\n#def foo(a, b=[1, 2], c=$x)\n #filter None \n #if $x in [1, 2] then \"yes\" else \"no\"\n#call $f 1, 2#\n#arg b \n#errorCatcher Echo ## comment\n$!data.strip ## comment\n$(x[::-1])\\$b ## comment\n\ttab\thereHello $_.items.keys ()}end#\n#if $x: ${ i.upper.c}x:y50% off\n#arg c \n\t#if $f(1)#\n  say \"hi\"${c\"\"\"a $b c\"\"\"}$*30s*title.value.x\n\t#elif True ## comment\n a\\bx:y\t\n  foo#${_.keys.keys, also=\"<>\"}\n</b>50% offx:ya # b)c\"x $x y\"\n #else:\nsay \"hi\"Hello eteeteete}</b>#\n #end   if \n#closure foo(a, b=2)#\n<b>$items.get.x${c\"v=$x\"} ## comment\n#end closure \n#end call\r\n#repeat len($items) \n#def item(): 50% offa # b$(lambda q: q + 1)\r\n#end repeat\r\n\t#end filter\n#end def ## comment\n(  \r\n#for $row in enumerate($items):\n#for $row in zip($a, $b) \n#for (a, b) in range(3):\r\n#def header($a, $b=\"x\")\n a # b\t$row.strip.name['k']#\n  world$name.keys.name()\n#end def\r\n#if $a.b: c'x $row y'$getVar().getx:y#\n\t$!pricefoo#x:y$({1, 2}) ## comment\n  #end for ## comment\n  #if x == 2:#\n\t#capture self.z#\n  Hello x:y\n$x.name.bc\"x $getVar y\"\n#end capture#\n\t#if not $y\na # b \n\t$b.x.name\n#else if $x\r\n\t${i.value, maxlen=3}{world\\#notdir \nx = 1{  50% offsay \"hi\"</b>#\n#end if\n  #else if $x ## comment\n\t${title.name, maxlen=3}ete\n#call $self.foo x=1 \n  #arg b\n{foo#\\#notdir$price.value.x.5#\n#arg c \n x:ytab\there  ete<b>#\n\tete(\\#notdir$[ items.c]\n a # b)  $(r\"\\d+\")end</b>\n#end call#\n#end if \n\t#end for#\n#end for\n",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-67",
+"src": "#encoding utf-8\n #if True: 50% off50% off)</b></b>   ## comment\n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"allowNestedDefScopes",
+false
+],
+[
+"useSearchList",
+false
+],
+[
+"allowPlaceholderFilterArgs",
+false
+]
+]
+},
+{
+"name": "7-68",
+"src": " #for $i in range(2): a # b\\#notdir}50% off}x:y\n",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-69",
+"src": "$y.upper.name${c\"\"\"a $b c\"\"\"}Hello foo#\t\n\t$*7*i$!getVar  (<b>\r\n#repeat 3\n$!items.value</b>foo##\n #capture self.z\n\t#for $i in range(2): \\#notdirlineit'sete$_.b.value[1:3]\n  $title() ## comment\n  #for $i in range(2): $items[x+1]\\#notdir\t##Hello it's( \n  #end capture\n  #end repeat\r\n#unless $x > 1 ## comment\nsay \"hi\"  ##\\#notdir##\n\t#end unless\n",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-70",
+"src": " #raw\ntab\there\n#if x\n#end raw\n\t#block main#\n  ${ b.keys}\nete$b.name.geta # b\n#block content ## comment\na # b</b>x = 1$_.bete{tab\there\n#if True: tab\there\n#include raw source=\"x $y\"\n#end block  ## comment\n  #end block \n#include raw source=\"x $y\" ## comment",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-72",
+"src": "  <% x = 1 %>\n\t#if $x and $y:#\n #call $wrap 1, 2\n #call $self.foo\r\n #capture x\n$!items.strip$!data.value ## comment\n    {#\n #end capture\n #end call\n#end call \n#silent u'\\u00e9'#\n  #else if $x\r\ntext #slurp\n #filter MaxLen\n #import math ## comment\n\t#block item(*args, **kw)\n$nameworldfoo###\n\t#end block\n #end filter ## comment\n#end   if\r\n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"titleCaseClassNames",
+true
+],
+[
+"disabledDirectives",
+[
+"set"
+]
+]
+]
+},
+{
+"name": "7-73",
+"src": "#if $f(1): worldfoo#Hello \\$price ## comment\n\t#if $x in [1, 2]#\n$items.valueendx:y} \n #silent 0x1f#\n #else if $x \n\t$*30s*getVar.items.upper$row.keys[0] \n#if x == 2#\n${r\"\\d+\"}\n world\\#notdir{foo#\n #end if #\n  #end   if#\n\t#set module $a.b += f'{x:>5}'\n #if $x > 1:\r\n50% off50% offlinea\\bsay \"hi\"\r\n${getVar.b.x }\n  #elif $a.b\r\nworld\r\n#else:\n#compiler useAutocalling = False \n  #end   if",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"allowWhitespaceAfterDirectiveStartToken",
+true
+],
+[
+"PSPStartToken",
+"[%"
+]
+]
+},
+{
+"name": "7-74",
+"src": "  ${c\"v=$x\"}\n #if $user.name == \"bob\":   linefoo#$*price.upper$f.x#\nsay \"hi\"</b>50% off$title.get.itemsx:y#\n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"directiveEndToken",
+";"
+]
+]
+},
+{
+"name": "7-75",
+"src": " foo#$self.c\n",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-76",
+"src": "#call $self.foo 1, 2 \n\t#arg a\n#if $a.b then $x else \"no\" ## comment\ntab\therea\\b\r\n\t#arg c\n#raw ## comment\n${title.items, maxlen=3}##\n#if x\n  #end raw\r\n $self[x+1]${[x for x in $items]} \n#end call\n $items.c().namex:y##\n\t#errorCatcher BigEcho\n\t#unless $x and $y \n#call $f\n#arg b\n#def writeBody(self, x): $( i.upper.keys )(#\n#filter MaxLen#\na\\bworld \n  $selfx = 1 ## \n  {ete##<b>   ## comment\n  #end filter\n#def writeBody($a, $b=\"x\")\r\n$data.name$row.b\n##foo# $data.items.c ()#\n\t#end def\n#arg c\r\n$f.get..${x[::-1]}\\#notdir\n #end call#\n#block content#\n  $f.upper ()\r\n\t#raw#\nsay \"hi\"end$row[1:3]\n#if x\n #end raw \n\t#if x == 2\r\n$row.name${items.strip.name, x=1, y='z'}x = 1it's ## comment\nc\"x $getVar y\")50% off#\n  #else: ## comment\n${row, maxlen=3}$f.items[1]\n $*5m*name.upper\r\n\t$!items.upper.keys$y\r\n  #end if \n #end block content#\n\t#repeat $n\n  #include $path\r\n  #if $items then $x else $y\n  #end repeat \n #end unless\n\t#end errorCatcher\n#repeat $n\n  #compiler useAutocalling = False ## comment\n\teteeteete((\n#errorCatcher ListErrors\n<%= %> \n tab\there${not x}$y.value[$i]\n  $_.items50% off\t{$self.value['k'].c\n#end repeat\n  #if $user.name == \"bob\" then $x else $y\n  #if $user.name == \"bob\":\n#if x == 2:\n a # b}end#\n #elif True ## comment\n#errorCatcher ListErrors\n  #for i in $d.items()#\n\t$(i.x )worlda # bend#\n\t$title [1]#\na # bit's\n#end for\n  $!f.name ## comment\n#set global x.y[1] *= 'abc'\n\t){<b>${[x for x in $items]}<b>(foo# \n  $*title.keys \n#end if #\n  $b.b.keys(x=1,-x // 3) \n#end if\n",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-77",
+"src": "\t#if x == 2 then 1 else 0#\n#repeat len($items)#\n$row.upper.upper$(a.b.c)a # ba # bHello  ## comment\n#set global x.y[1] = lambda q: q + 1\r\n#end repeat\r\n$getVar.keys.items()etex:yworld \n",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-78",
+"src": "#if x == 2:\n\t)\\#notdirtab\there\n$price.items.foo#(#\n\t#try\n  $items.get.name${title.b, maxlen=3}$[ i ]\r\n#except (KeyError, NotFound) as e\n #import math#\n(a\\b}$!y.name\n  #end try \n  #end   if ## comment\n\t##doc-class: cls\n #set global x += (1, 2) ## comment\n ${[x for x in $items]}endHello  ## comment\n  #for i in enumerate($items)\n #errorCatcher ListErrors ## comment\n  #def respond(a, b=[1, 2], c=$x): $[(1, 2)]x:yx = 1it's${c''}\n a # b\tete \n#if $x in [1, 2] then \"yes\" else $y\n#end for\n#if $items: $name.c \n",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-79",
+"src": "#set module x.y[1] = len(items)\n  #set x -= [1, 2, 3]#\n${i}\na # b$name.upper.value['k']\n${c\"\"\"a $b c\"\"\"})${y.b}\r\n  ($*title\n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"allowExpressionsInExtendsDirective",
+true
+],
+[
+"useLegacyImportMode",
+false
+],
+[
+"allowNestedDefScopes",
+false
+]
+]
+},
+{
+"name": "7-80",
+"src": "#encoding utf-8\n#for $i in range(2): it's \n $b.items.upper\r\n  #if $x in [1, 2]: x = 1##}\nline#\n#if $x and $y:\n  $y${price, maxlen=3}({\r\n#unless $items ## comment\n  $y.b$[ b.x ]$getVar.strip['k']\n#@classmethod\r\n#def item(x, *, y=1)\n\t#set module x *= (1, 2)\n#def header(): $pricetab\there\t{ ## comment\n #i18n: hello $x ## comment\n #end def\n #unless $a.b#\n\t#from math import sqrt \n\t${$a + $b}\r\n#end unless \n#end unless\r\n#capture $y ## comment\n#set module $x += 'abc' ## comment\n  #end capture\n#elif $f(1) \n#if True: $*user.b.strip${c''}$title.b.items.strip#\n#else if $x\r\n$f.value(len(items)).b${items, also=\"<>\"}\n#set x, y = [1, 2, 3] \n#end if  \n\t#unless $a.b ## comment\n  #block main\r\n\t#* a #* nested *# b *#\n <% for i in range(2): %>i<% end %>\r\nfoo#$(2 ** 10) ## comment\n#end block content \n #end unless\n#super(1, 2)\n\u00e9",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-82",
+"src": "#encoding utf-8\n\u00e9t\u00e9   a\\bx = 1end</b> ## comment\n\t#@staticmethod#\n\t#def bar(a, b=[1, 2], c=$x) ## comment\n#set x, y = lambda q: q + 1\r\n #end def\n #if not $y:#\n#def item(a, b=[1, 2], c=$x): $*title$price\n#if $f(1): ${y.c.get, also=\"<>\"}$_.value\\$_\n #elif $x\n#if $x and $y ## comment\n #raw ## comment\n${items.name, also=\"<>\"}$row.items.b[1]a\\b)\n#if x\n\t#end raw\r\n#include \"inc.tmpl\"\n #end   if \n  #for k, v in $items\r\n\t#@classmethod\n\t#def bar(self, x): \\$price50% off\n\\#notdirx:y\n#capture x \n#filter None\n$f.x.x#\n  $getVar \n\t$getVar.strip.items$b${a.items, also=\"<>\"}\n#end filter \n$title.b.b$*_$!price\n$a.keys.strip$[{\"k\": 1}]#\n#end capture\r\n\t#pass\n\t#end for#\n#end if  ## comment\n#block main\n  #include raw source=\"x $y\"\n#end block content#\n#repeat 3 \n#for i in enumerate($items):\n  #set $d[\"k\"] = 'abc' ## comment\n\t$name[1]\r\n $[row.value] 50% offx = 1\r\n  #break\n #end for\n#if $a.b: ## comment\n  ${user.c, maxlen=3} foo#a\\b<b>\r\n#if $x in [1, 2] then 1 else 0\n\t#elif $a.b#\n\t\\$row$*price.x\n#else \n  ${x in [1, 2]}((\r\n#end if \r\n#end repeat\r\n\t#set local x -= x[::-1]\n  #if True: $(f'{x:>5}')c'x $y y\"\n\u00e9",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"allowPlaceholderFilterArgs",
+false
+],
+[
+"allowPlaceholderFilterArgs",
+false
+]
+]
+},
+{
+"name": "7-83",
+"src": "  #import os.path\nete\n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"outputMethodsBeforeAttributes",
+false
+]
+]
+},
+{
+"name": "7-86",
+"src": "$!self.x{ \n##doc-module: mod#\n\t{tab\thereline\n  #raw\n${row, x=1, y='z'}etea\\bx:y\n#if x\n\t#end raw \n$*title.x\n",
+"settings": [
+[
+"useStackFrames",
+true
+]
+]
+},
+{
+"name": "7-87",
+"src": "\u00e9t\u00e9  {ete$('%s-%d' % (a, 3))\r\n\t)\r\n #* a #* nested *# b *##\n#for $row in zip($a, $b):\r\n#repeat $n \n#if $x and $y:\n#filter MaxLen \n  })a\\b \n Hello {<b>\r\n $i[-1](lineHello $user[-1]\r\n\t#end filter#\n#if $user.name == \"bob\": $getVar.c.c</b>\n\t#unless x == 2#\n  ##say \"hi\"foo#</b>}   \nlinelinex = 1a\\b end\n#end unless#\n\t#elif $x and $y\r\n#raw\n\t$items.upper\n#if x\n#end raw \n #else if $x\n  #if $items then \"yes\" else $y\n#end if\n#set global $x -= f'{x:>5}' ## comment\n#end repeat\n#end for \n",
+"settings": [
+[
+"useStackFrames",
+false
+],
+[
+"useFilters",
+false
+],
+[
+"gobbleWhitespaceAroundMultiLineComments",
+false
+],
+[
+"PSPEndToken",
+"%]"
+]
+]
+},
+{
+"name": "7-90",
+"src": "   $!user.strip.name\n\t$[self.c.upper]\\#notdir\\#notdir\\$y\n",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-92",
+"src": "#errorCatcher ListErrors\n#for k, v in $d.items()\n\t$i.name..$!user$*b\r\n  $[x is None]$row.items.x\r\n#closure bar(x, *, y=1)\r\n #raise ValueError(\"x\")\n#echo 'abc'\r\n  #if $x:\n<b>{50% offHello end ## comment\n\t$!name.get.name\n #elif $x in [1, 2]#\n $f($f , **name)$y.x.value$[x[::-1]] \n $[ b] ## comment\n#end if ## comment\n#end closure\n #end for\r\n  #if $x: x:y</b>endfoo#\n #silent a.b.c\r\n#end errorCatcher \n<b>x = 1 ## comment",
+"settings": [
+[
+"useStackFrames",
+false
+]
+]
+},
+{
+"name": "7-98",
+"src": "\t#if True then 1 else 0 \n#if $items then \"yes\" else $y\n#set local $d[\"k\"] = ...\n #set local $a.b -= lambda q: q + 1\r\n#filter Strip\n#unless $f(1)\r\n  <b>tab\therex = 1\n$b.keys.get['k'].upper\n #filter WebSafe\r\n#for k, v in $items:\n$name.c.value#\nsay \"hi\"#\nsay \"hi\" \n #end for \n#set local $y *= x * 3\r\n  #end filter#\n#end unless\n\t#end filter \n #import a, b \n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"directiveStartToken",
+"%"
+]
+]
+},
+{
+"name": "7-100",
+"src": "$row [1]$*5m*x.get.c\n",
+"settings": [
+[
+"useStackFrames",
+true
+],
+[
+"cheetahVarStartToken",
+"@"
+]
+]
+}
+]

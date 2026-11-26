@@ -1,0 +1,792 @@
+[
+{
+"name": "placeholders",
+"src": "Hello $name! ${n * 2} $(n + 1) $[n - 1] $items[1] $d.k $d[\"k\"]\n",
+"searchList": {
+"d": [
+[
+"name",
+"World"
+],
+[
+"n",
+21
+],
+[
+"items",
+[
+1,
+2,
+3
+]
+],
+[
+"d",
+{
+"d": [
+[
+"k",
+"v"
+]
+]
+}
+]
+]
+},
+"settings": null,
+"error": "TypeError",
+"msg": "'dict_items' object is not subscriptable"
+},
+{
+"name": "floats",
+"src": "$x $y $z ${1e16} ${-0.0} ${round(2.5)} ${7 // -2} ${-7 % 3}\n",
+"searchList": {
+"d": [
+[
+"x",
+{
+"f": "0.1"
+}
+],
+[
+"y",
+{
+"f": "1.5e-07"
+}
+],
+[
+"z",
+{
+"f": "2.0"
+}
+]
+]
+},
+"settings": null,
+"out": "0.1 1.5e-07 2.0 1e+16 -0.0 2 -4 2\n"
+},
+{
+"name": "containers",
+"src": "$l $d ${None}|${b\"ab\"}|$s\n",
+"searchList": {
+"d": [
+[
+"l",
+[
+"a",
+1
+]
+],
+[
+"d",
+{
+"d": [
+[
+"a",
+[
+1
+]
+]
+]
+}
+],
+[
+"s",
+"x"
+]
+]
+},
+"settings": null,
+"error": "ParseError",
+"syntax": "invalid syntax"
+},
+{
+"name": "autocall",
+"src": "$f $f() $g(2) $obj.m $obj.m() $s.upper $s.upper()\n",
+"searchList": {
+"d": [
+[
+"f",
+"notcallable"
+],
+[
+"g",
+"x"
+],
+[
+"s",
+"abc"
+]
+]
+},
+"settings": null,
+"error": "TypeError",
+"msg": "'str' object is not callable"
+},
+{
+"name": "notfound",
+"src": "a $missing b\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"error": "NotFound",
+"msg": "cannot find 'missing'"
+},
+{
+"name": "notfound_deep",
+"src": "$d.k.z\n",
+"searchList": {
+"d": [
+[
+"d",
+{
+"d": [
+[
+"k",
+{
+"d": [
+[
+"x",
+1
+]
+]
+}
+]
+]
+}
+]
+]
+},
+"settings": null,
+"error": "NotFound",
+"msg": "cannot find 'z' while searching for 'd.k.z'"
+},
+{
+"name": "silent",
+"src": "[$!missing]\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "[]\n"
+},
+{
+"name": "set",
+"src": "#set $x = 5\n#set global $g = $x * 2\n$x $g\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "5 10\n"
+},
+{
+"name": "if",
+"src": "#if $n > 2\nbig\n#elif $n > 1\nmid\n#else\nsmall\n#end if\n",
+"searchList": {
+"d": [
+[
+"n",
+2
+]
+]
+},
+"settings": null,
+"out": "mid\n"
+},
+{
+"name": "ternary",
+"src": "#if $n then \"yes\" else \"no\"\n",
+"searchList": {
+"d": [
+[
+"n",
+0
+]
+]
+},
+"settings": null,
+"out": "no"
+},
+{
+"name": "for",
+"src": "#for $i, $v in enumerate($items)\n$i=$v#slurp\n#end for\n\n",
+"searchList": {
+"d": [
+[
+"items",
+[
+"a",
+"b"
+]
+]
+]
+},
+"settings": null,
+"error": "RuntimeError",
+"msg": "dictionary changed size during iteration"
+},
+{
+"name": "while",
+"src": "#set $i = 0\n#while $i < 3\n$i\n#set $i += 1\n#end while\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "0\n1\n2\n"
+},
+{
+"name": "repeat",
+"src": "#repeat 3\nx#slurp\n#end repeat\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "xxx"
+},
+{
+"name": "def",
+"src": "#def greet(who, punct=\"!\")\nhi $who$punct#slurp\n#end def\n$greet(\"a\") $greet(\"b\", \"?\")\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "hi a! hi b?\n"
+},
+{
+"name": "def_short",
+"src": "#def x: short\n[$x]\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "[short]\n"
+},
+{
+"name": "block",
+"src": "#block main\nblock body\n#end block\nafter\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "block body\nafter\n"
+},
+{
+"name": "call",
+"src": "#def wrap(body, tag=\"b\")\n<$tag>$body</$tag>#slurp\n#end def\n#call $wrap\ninner $n\n#end call\n",
+"searchList": {
+"d": [
+[
+"n",
+3
+]
+]
+},
+"settings": null,
+"out": "<b>inner 3\n</b>"
+},
+{
+"name": "call_args",
+"src": "#def two(a, b)\n$a|$b#slurp\n#end def\n#call $two\n#arg a\nA\n#arg b\nB\n#end call\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "A\n|B\n"
+},
+{
+"name": "capture",
+"src": "#capture $c\ncaptured $n\n#end capture\n[$c]\n",
+"searchList": {
+"d": [
+[
+"n",
+1
+]
+]
+},
+"settings": null,
+"error": "ParseError",
+"syntax": "cannot assign to function call here. Maybe you meant '==' instead of '='?"
+},
+{
+"name": "filter",
+"src": "#filter WebSafe\n$s\n#end filter\n$s\n${s, also=\" \"}\n",
+"searchList": {
+"d": [
+[
+"s",
+"<a & \"b\">"
+]
+]
+},
+"settings": null,
+"out": "&lt;a &amp; \"b\"&gt;\n<a & \"b\">\n<a & \"b\">\n"
+},
+{
+"name": "maxlen",
+"src": "#filter MaxLen\n${s, maxlen=3}\n#end filter\n",
+"searchList": {
+"d": [
+[
+"s",
+"abcdef"
+]
+]
+},
+"settings": null,
+"out": "abc\n"
+},
+{
+"name": "strip",
+"src": "#filter Strip\n$s\n#end filter\n#filter StripSqueeze\n$s\n#end filter\n",
+"searchList": {
+"d": [
+[
+"s",
+"  a  \n  b  "
+]
+]
+},
+"settings": null,
+"out": "a\nb\na b\n"
+},
+{
+"name": "errorcatcher",
+"src": "#errorCatcher Echo\n$missing ${missing.x}\n#errorCatcher BigEcho\n$nope\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "$missing ${missing.x}\n===============&lt;$nope could not be found&gt;===============\n"
+},
+{
+"name": "errorcatcher_key",
+"src": "#errorCatcher KeyError\n$missing\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"error": "TypeError",
+"msg": "exceptions must derive from BaseException"
+},
+{
+"name": "try",
+"src": "#try\n$d[\"x\"]\n#except KeyError, e\ncaught\n#end try\n",
+"searchList": {
+"d": [
+[
+"d",
+{
+"d": []
+}
+]
+]
+},
+"settings": null,
+"error": "ParseError",
+"syntax": "multiple exception types must be parenthesized"
+},
+{
+"name": "try_as",
+"src": "#try\n${1/0}\n#except ZeroDivisionError as e\n$e\n#finally\ndone\n#end try\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "division by zero\ndone\n"
+},
+{
+"name": "raise",
+"src": "#raise ValueError(\"bad\")\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"error": "ValueError",
+"msg": "bad"
+},
+{
+"name": "assert",
+"src": "#assert $n > 5, \"too small\"\n",
+"searchList": {
+"d": [
+[
+"n",
+1
+]
+]
+},
+"settings": null,
+"error": "AssertionError",
+"msg": "too small"
+},
+{
+"name": "psp",
+"src": "<% x = 3 %>x=$x <%= x * 2 %>\n<% for i in range(2): %>[$i]<% end %>\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "x=3 6\n[0][1]\n"
+},
+{
+"name": "raw",
+"src": "#raw\n$notreplaced #if\n#end raw\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "$notreplaced #if\n"
+},
+{
+"name": "comments",
+"src": "a ## c\n#* multi\nline *#b\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "a \nb\n"
+},
+{
+"name": "escapes",
+"src": "\\$x \\#if\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "$x #if\n"
+},
+{
+"name": "slurp",
+"src": "a #slurp\nb\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "a b\n"
+},
+{
+"name": "echo_silent",
+"src": "#silent $l.append(4)\n#echo $l\n",
+"searchList": {
+"d": [
+[
+"l",
+[
+1
+]
+]
+]
+},
+"settings": null,
+"out": "[1, 4]"
+},
+{
+"name": "compiler_settings",
+"src": "#compiler-settings\ncheetahVarStartToken = @\n#end compiler-settings\n@x $x\n",
+"searchList": {
+"d": [
+[
+"x",
+1
+]
+]
+},
+"settings": null,
+"out": "1 $x\n"
+},
+{
+"name": "settings_option",
+"src": "@x $x\n",
+"searchList": {
+"d": [
+[
+"x",
+2
+]
+]
+},
+"settings": {
+"d": [
+[
+"cheetahVarStartToken",
+"@"
+]
+]
+},
+"out": "2 $x\n"
+},
+{
+"name": "no_namemapper",
+"src": "$d.keys()\n",
+"searchList": {
+"d": [
+[
+"d",
+{
+"d": [
+[
+"a",
+1
+]
+]
+}
+]
+]
+},
+"settings": {
+"d": [
+[
+"useNameMapper",
+false
+]
+]
+},
+"error": "NameError",
+"msg": "name 'd' is not defined"
+},
+{
+"name": "stackframes_off",
+"src": "#set $y = 4\n$y $x\n",
+"searchList": {
+"d": [
+[
+"x",
+1
+]
+]
+},
+"settings": {
+"d": [
+[
+"useStackFrames",
+false
+]
+]
+},
+"out": "4 1\n"
+},
+{
+"name": "getvar",
+"src": "$getVar(\"x\") $getVar(\"nope\", \"dflt\") $varExists(\"x\") $hasVar(\"nope\")\n",
+"searchList": {
+"d": [
+[
+"x",
+1
+]
+]
+},
+"settings": null,
+"out": "1 dflt True False\n"
+},
+{
+"name": "include_source",
+"src": "#include source=$src\n",
+"searchList": {
+"d": [
+[
+"src",
+"inc $x"
+]
+]
+},
+"settings": null,
+"error": "NotFound",
+"msg": "cannot find 'x'"
+},
+{
+"name": "import",
+"src": "#import math\n#from string import ascii_lowercase as al\n${math.floor(2.5)} $al[:3]\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "2 abc\n"
+},
+{
+"name": "yield",
+"src": "#def gen\n#yield 1\n#yield 2\n#end def\n${list($gen())}\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "[1, 2]\n"
+},
+{
+"name": "decorator",
+"src": "#@staticmethod\n#def st(x)\n#return x + 1\n#end def\n${st(1)}\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "2\n"
+},
+{
+"name": "closure",
+"src": "#def outer\n#def inner(z)\n<$z>\n#end def\n$inner(1)$inner(2)\n#end def\n$outer\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "<1>\n<2>\n\n\n"
+},
+{
+"name": "cache",
+"src": "$*x $*x\n#cache\ncached $x\n#end cache\n",
+"searchList": {
+"d": [
+[
+"x",
+1
+]
+]
+},
+"settings": null,
+"out": "1 1\ncached 1\n"
+},
+{
+"name": "indent",
+"src": "#indent ++\n  a\nb\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "    a\n    b"
+},
+{
+"name": "parse_error_paren",
+"src": "${x\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"error": "ParseError",
+"msg": "\n\nEOF was reached before a matching '}' was found for the '{'\nLine 1, column 2\n\nLine|Cheetah Code\n----|-------------------------------------------------------------\n1   |${x\n      ^\n"
+},
+{
+"name": "parse_error_end",
+"src": "#if 1\n#end for\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"error": "ParseError",
+"msg": "\n\n#end for found, expected #end if\nLine 2, column 9\n\nLine|Cheetah Code\n----|-------------------------------------------------------------\n2   |#end for\n             ^\n"
+},
+{
+"name": "syntax_error",
+"src": "#set x = (1,\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"error": "ParseError",
+"msg": "\n\nEOF was reached before a matching ')' was found for the '('\nLine 1, column 10\n\nLine|Cheetah Code\n----|-------------------------------------------------------------\n1   |#set x = (1,\n              ^\n"
+},
+{
+"name": "generated_syntax",
+"src": "<% if %>\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"error": "ParseError",
+"syntax": "invalid syntax"
+},
+{
+"name": "unicode",
+"src": "caf\u00e9 ${s.upper()} ${s.casefold()}\n",
+"searchList": {
+"d": [
+[
+"s",
+"stra\u00dfe"
+]
+]
+},
+"settings": null,
+"out": "caf\u00e9 STRASSE strasse\n"
+},
+{
+"name": "defmacro",
+"src": "#defmacro shout(n=2)\n@src.upper() * @n\n#end defmacro\n#shout n=3\nhey $x\n#end shout\n",
+"searchList": {
+"d": [
+[
+"x",
+1
+]
+]
+},
+"settings": null,
+"error": "NotFound",
+"msg": "cannot find 'X'"
+},
+{
+"name": "defmacro_short",
+"src": "#defmacro wrap\n[@src]\n#end defmacro\n#wrap: inside $x\nafter\n",
+"searchList": {
+"d": [
+[
+"x",
+2
+]
+]
+},
+"settings": null,
+"out": "[inside 2]\nafter\n"
+},
+{
+"name": "i18n",
+"src": "#i18n: hello $x\n#i18n\nbye\n#end i18n\n",
+"searchList": {
+"d": [
+[
+"x",
+3
+]
+]
+},
+"settings": null,
+"out": "hello 3\nbye\n"
+},
+{
+"name": "listerrors",
+"src": "#errorCatcher ListErrors\n$a $b.c\n${[e[\"rawCode\"] for e in $errorCatcher().listErrors()]}\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "$a $b.c\n['$a', '$b.c']\n"
+},
+{
+"name": "transform",
+"src": "#transform WebSafe\n<b>\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"error": "NameError",
+"msg": "name 'WebSafe' is not defined"
+},
+{
+"name": "implements",
+"src": "#implements foo\nfoo body\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "foo body\n"
+},
+{
+"name": "encoding",
+"src": "#encoding latin-1\nx\n",
+"searchList": {
+"d": []
+},
+"settings": null,
+"out": "x\n"
+}
+]
